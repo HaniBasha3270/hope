@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .step-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .step-completed {
+            background-color: #10b981;
+            color: white;
+        }
+        .time-slot {
+            transition: all 0.3s ease;
+        }
+        .time-slot:hover {
+            transform: scale(1.05);
+        }
+        .time-slot.selected {
+            background-color: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                    <a href="appointment.html" class="text-blue-800 font-semibold">حجز موعد</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">حجز موعد طبي</h1>
+            <p class="text-xl max-w-2xl mx-auto">احجز موعدك بسهولة مع أفضل الأطباء المتخصصين في مستشفى الأمل</p>
+        </div>
+    </section>
+
+    <!-- خطوات الحجز -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- الخطوة 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold step-active" id="step1">
+                            1
+                        </div>
+                        <span class="text-sm mt-2 text-blue-600 font-semibold">اختيار الطبيب</span>
+                    </div>
+                    
+                    <div class="w-16 h-1 bg-gray-300"></div>
+                    
+                    <!-- الخطوة 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold" id="step2">
+                            2
+                        </div>
+                        <span class="text-sm mt-2 text-gray-500">اختيار الموعد</span>
+                    </div>
+                    
+                    <div class="w-16 h-1 bg-gray-300"></div>
+                    
+                    <!-- الخطوة 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold" id="step3">
+                            3
+                        </div>
+                        <span class="text-sm mt-2 text-gray-500">المعلومات الشخصية</span>
+                    </div>
+                    
+                    <div class="w-16 h-1 bg-gray-300"></div>
+                    
+                    <!-- الخطوة 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold" id="step4">
+                            4
+                        </div>
+                        <span class="text-sm mt-2 text-gray-500">تأكيد الحجز</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج الحجز -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                <!-- الخطوة 1: اختيار الطبيب -->
+                <div id="step1-content" class="p-8 fade-in">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">اختر الطبيب المتخصص</h2>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-3 font-semibold">التخصص الطبي</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="cardiology">
+                                <i class="fas fa-heartbeat text-red-500 text-xl mb-2"></i>
+                                <div class="font-semibold">أمراض القلب</div>
+                            </button>
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="pediatrics">
+                                <i class="fas fa-baby text-green-500 text-xl mb-2"></i>
+                                <div class="font-semibold">طب الأطفال</div>
+                            </button>
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="surgery">
+                                <i class="fas fa-brain text-purple-500 text-xl mb-2"></i>
+                                <div class="font-semibold">الجراحة</div>
+                            </button>
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="internal">
+                                <i class="fas fa-stethoscope text-blue-500 text-xl mb-2"></i>
+                                <div class="font-semibold">الباطنية</div>
+                            </button>
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="orthopedics">
+                                <i class="fas fa-bone text-orange-500 text-xl mb-2"></i>
+                                <div class="font-semibold">العظام</div>
+                            </button>
+                            <button class="specialty-btn py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-specialty="dentistry">
+                                <i class="fas fa-tooth text-teal-500 text-xl mb-2"></i>
+                                <div class="font-semibold">طب الأسنان</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-3 font-semibold">اختر الطبيب</label>
+                        <div id="doctors-list" class="space-y-4">
+                            <!-- سيتم تعبئة الأطباء ديناميكياً حسب التخصص -->
+                            <div class="text-center py-8 text-gray-500">
+                                <i class="fas fa-user-md text-4xl mb-3"></i>
+                                <p>اختر التخصص الطبي أولاً لعرض قائمة الأطباء</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="next-to-step2" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300 opacity-50 cursor-not-allowed" disabled>
+                            التالي <i class="fas fa-arrow-left ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الخطوة 2: اختيار الموعد -->
+                <div id="step2-content" class="p-8 hidden fade-in">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">اختر التاريخ والوقت</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-gray-700 mb-3 font-semibold">التاريخ</label>
+                            <div id="calendar" class="bg-white border border-gray-300 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-4">
+                                    <button id="prev-month" class="p-2 hover:bg-gray-100 rounded"><i class="fas fa-chevron-right"></i></button>
+                                    <span id="current-month" class="font-semibold">ديسمبر 2024</span>
+                                    <button id="next-month" class="p-2 hover:bg-gray-100 rounded"><i class="fas fa-chevron-left"></i></button>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1 text-center">
+                                    <div class="font-semibold text-gray-500 py-2">أح</div>
+                                    <div class="font-semibold text-gray-500 py-2">إث</div>
+                                    <div class="font-semibold text-gray-500 py-2">ث</div>
+                                    <div class="font-semibold text-gray-500 py-2">أر</div>
+                                    <div class="font-semibold text-gray-500 py-2">خ</div>
+                                    <div class="font-semibold text-gray-500 py-2">ج</div>
+                                    <div class="font-semibold text-gray-500 py-2">س</div>
+                                    
+                                    <!-- سيتم تعبئة الأيام ديناميكياً -->
+                                    <div class="text-center py-8 col-span-7 text-gray-500">جاري تحميل التقويم...</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-3 font-semibold">الوقت المتاح</label>
+                            <div id="time-slots" class="grid grid-cols-3 gap-3 max-h-80 overflow-y-auto p-2">
+                                <div class="text-center py-8 text-gray-500">
+                                    <i class="fas fa-clock text-2xl mb-2"></i>
+                                    <p>اختر التاريخ أولاً لعرض الأوقات المتاحة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-8">
+                        <button id="back-to-step1" class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            <i class="fas fa-arrow-right ml-2"></i> السابق
+                        </button>
+                        <button id="next-to-step3" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300 opacity-50 cursor-not-allowed" disabled>
+                            التالي <i class="fas fa-arrow-left ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الخطوة 3: المعلومات الشخصية -->
+                <div id="step3-content" class="p-8 hidden fade-in">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">المعلومات الشخصية</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">الاسم الكامل</label>
+                            <input type="text" id="fullName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أدخل الاسم الكامل">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="05XXXXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="example@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">العمر</label>
+                            <input type="number" id="age" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أدخل العمر">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2 font-semibold">نوع الحجز</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="appointmentType" value="new" class="ml-3" checked>
+                                <div>
+                                    <div class="font-semibold">كشف جديد</div>
+                                    <div class="text-sm text-gray-500">زيارة أولى للطبيب</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="appointmentType" value="followup" class="ml-3">
+                                <div>
+                                    <div class="font-semibold">متابعة</div>
+                                    <div class="text-sm text-gray-500">زيارة متابعة سابقة</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2 font-semibold">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="notes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أي معلومات إضافية تريد إضافتها..."></textarea>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button id="back-to-step2" class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            <i class="fas fa-arrow-right ml-2"></i> السابق
+                        </button>
+                        <button id="next-to-step4" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                            التالي <i class="fas fa-arrow-left ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الخطوة 4: تأكيد الحجز -->
+                <div id="step4-content" class="p-8 hidden fade-in">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">تأكيد الحجز</h2>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 text-2xl ml-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-green-800">تم حجز الموعد بنجاح!</h3>
+                                <p class="text-green-600">سيصلك رسالة تأكيد على بريدك الإلكتروني ورقم الهاتف</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h3 class="font-semibold text-gray-800 mb-4">تفاصيل الموعد</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">الطبيب:</span>
+                                    <span class="font-semibold" id="confirm-doctor">د. أحمد محمد</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">التخصص:</span>
+                                    <span class="font-semibold" id="confirm-specialty">أمراض القلب</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">التاريخ:</span>
+                                    <span class="font-semibold" id="confirm-date">السبت 15 ديسمبر 2024</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">الوقت:</span>
+                                    <span class="font-semibold" id="confirm-time">10:00 صباحاً</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">نوع الحجز:</span>
+                                    <span class="font-semibold" id="confirm-type">كشف جديد</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">رقم الحجز:</span>
+                                    <span class="font-semibold text-blue-600" id="confirm-number">#AP20241215001</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                        <h3 class="font-semibold text-blue-800 mb-3">تعليمات قبل الزيارة</h3>
+                        <ul class="text-blue-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle ml-2 mt-1"></i>
+                                <span>يرجى الحضور قبل الموعد بـ 15 دقيقة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle ml-2 mt-1"></i>
+                                <span>إحضار التقارير الطبية السابقة إن وجدت</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle ml-2 mt-1"></i>
+                                <span>إحضار بطاقة الهوية</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button id="back-to-step3" class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            <i class="fas fa-arrow-right ml-2"></i> السابق
+                        </button>
+                        <button id="finish-booking" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                            إنهاء الحجز <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات إضافية -->
+    <section class="py-12 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">مواعيد سريعة</h3>
+                    <p class="text-gray-600">احصل على موعد في أقصر وقت مع أفضل الأطباء</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-check text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">تأكيد فوري</h3>
+                    <p class="text-gray-600">تأكيد فوري للحجز عبر البريد والرسائل النصية</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bell text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">تذكير بالموعد</h3>
+                    <p class="text-gray-600">تذكير قبل الموعد بيوم لتجنب النسيان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="appointment.html" class="text-blue-200 hover:text-white">حجز موعد</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الأطباء (في تطبيق حقيقي، هذه البيانات ستأتي من قاعدة البيانات)
+        const doctorsData = {
+            cardiology: [
+                { id: 1, name: "د. أحمد محمد", specialty: "أمراض القلب", experience: "15 سنة", rating: 4.9, image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 2, name: "د. ياسمين محمود", specialty: "قسطرة القلب", experience: "12 سنة", rating: 4.8, image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ],
+            pediatrics: [
+                { id: 3, name: "د. فاطمة علي", specialty: "طب الأطفال", experience: "12 سنة", rating: 4.8, image: "https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ],
+            surgery: [
+                { id: 4, name: "د. خالد إبراهيم", specialty: "الجراحة العامة", experience: "18 سنة", rating: 4.7, image: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ],
+            internal: [
+                { id: 5, name: "د. سارة عبدالله", specialty: "الأمراض الباطنية", experience: "14 سنة", rating: 4.9, image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ],
+            orthopedics: [
+                { id: 6, name: "د. محمد حسن", specialty: "جراحة العظام", experience: "16 سنة", rating: 4.8, image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ],
+            dentistry: [
+                { id: 7, name: "د. نورة السعد", specialty: "طب الأسنان", experience: "10 سنة", rating: 4.9, image: "https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ]
+        };
+
+        // بيانات الحجز
+        let appointmentData = {
+            doctor: null,
+            date: null,
+            time: null,
+            patientInfo: {},
+            type: "new"
+        };
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // أحداث أزرار التخصص
+            document.querySelectorAll('.specialty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة التحديد من جميع الأزرار
+                    document.querySelectorAll('.specialty-btn').forEach(b => {
+                        b.classList.remove('border-blue-500', 'bg-blue-50', 'border-2');
+                    });
+                    
+                    // تحديد الزر المختار
+                    this.classList.add('border-blue-500', 'bg-blue-50', 'border-2');
+                    
+                    // عرض الأطباء حسب التخصص
+                    const specialty = this.dataset.specialty;
+                    displayDoctors(specialty);
+                    
+                    // تفعيل زر التالي
+                    document.getElementById('next-to-step2').disabled = false;
+                    document.getElementById('next-to-step2').classList.remove('opacity-50', 'cursor-not-allowed');
+                });
+            });
+
+            // أحداث التنقل بين الخطوات
+            document.getElementById('next-to-step2').addEventListener('click', goToStep2);
+            document.getElementById('back-to-step1').addEventListener('click', goToStep1);
+            document.getElementById('next-to-step3').addEventListener('click', goToStep3);
+            document.getElementById('back-to-step2').addEventListener('click', goToStep2);
+            document.getElementById('next-to-step4').addEventListener('click', goToStep4);
+            document.getElementById('back-to-step3').addEventListener('click', goToStep3);
+            document.getElementById('finish-booking').addEventListener('click', finishBooking);
+
+            // تهيئة التقويم
+            initializeCalendar();
+        });
+
+        // عرض الأطباء حسب التخصص
+        function displayDoctors(specialty) {
+            const doctorsList = document.getElementById('doctors-list');
+            const doctors = doctorsData[specialty] || [];
+            
+            if (doctors.length === 0) {
+                doctorsList.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-user-md text-4xl mb-3"></i>
+                        <p>لا يوجد أطباء متاحين في هذا التخصص حالياً</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            doctorsList.innerHTML = doctors.map(doctor => `
+                <div class="doctor-item flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200" data-id="${doctor.id}">
+                    <img src="${doctor.image}" alt="${doctor.name}" class="w-16 h-16 rounded-full object-cover ml-4">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-blue-800">${doctor.name}</h4>
+                        <p class="text-blue-600">${doctor.specialty}</p>
+                        <div class="flex items-center text-sm text-gray-600 mt-1">
+                            <i class="fas fa-star text-yellow-400 ml-1"></i>
+                            <span>${doctor.rating} (${doctor.experience} خبرة)</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-left text-gray-400"></i>
+                </div>
+            `).join('');
+            
+            // إضافة أحداث النقر على الأطباء
+            document.querySelectorAll('.doctor-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // إزالة التحديد من جميع الأطباء
+                    document.querySelectorAll('.doctor-item').forEach(i => {
+                        i.classList.remove('border-blue-500', 'bg-blue-100', 'border-2');
+                    });
+                    
+                    // تحديد الطبيب المختار
+                    this.classList.add('border-blue-500', 'bg-blue-100', 'border-2');
+                    
+                    const doctorId = this.dataset.id;
+                    const specialty = Object.keys(doctorsData).find(key => 
+                        doctorsData[key].some(d => d.id == doctorId)
+                    );
+                    
+                    const doctor = doctorsData[specialty].find(d => d.id == doctorId);
+                    appointmentData.doctor = doctor;
+                    
+                    // تفعيل زر التالي في الخطوة 2
+                    document.getElementById('next-to-step3').disabled = false;
+                    document.getElementById('next-to-step3').classList.remove('opacity-50', 'cursor-not-allowed');
+                });
+            });
+        }
+
+        // وظائف التنقل بين الخطوات
+        function goToStep1() {
+            document.getElementById('step1-content').classList.remove('hidden');
+            document.getElementById('step2-content').classList.add('hidden');
+            updateSteps(1);
+        }
+
+        function goToStep2() {
+            document.getElementById('step1-content').classList.add('hidden');
+            document.getElementById('step2-content').classList.remove('hidden');
+            document.getElementById('step3-content').classList.add('hidden');
+            updateSteps(2);
+        }
+
+        function goToStep3() {
+            document.getElementById('step2-content').classList.add('hidden');
+            document.getElementById('step3-content').classList.remove('hidden');
+            updateSteps(3);
+        }
+
+        function goToStep4() {
+            // جمع بيانات المريض
+            appointmentData.patientInfo = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                age: document.getElementById('age').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            appointmentData.type = document.querySelector('input[name="appointmentType"]:checked').value;
+            
+            // تحديث صفحة التأكيد
+            document.getElementById('confirm-doctor').textContent = appointmentData.doctor.name;
+            document.getElementById('confirm-specialty').textContent = appointmentData.doctor.specialty;
+            document.getElementById('confirm-date').textContent = appointmentData.date;
+            document.getElementById('confirm-time').textContent = appointmentData.time;
+            document.getElementById('confirm-type').textContent = appointmentData.type === 'new' ? 'كشف جديد' : 'متابعة';
+            document.getElementById('confirm-number').textContent = `#AP${new Date().getFullYear()}${String(new Date().getMonth()+1).padStart(2, '0')}${String(new Date().getDate()).padStart(2, '0')}001`;
+            
+            document.getElementById('step3-content').classList.add('hidden');
+            document.getElementById('step4-content').classList.remove('hidden');
+            updateSteps(4);
+        }
+
+        function finishBooking() {
+            alert('تم حجز الموعد بنجاح! سيصلك رسالة تأكيد على بريدك الإلكتروني ورقم الهاتف.');
+            // هنا يمكن إضافة إعادة التوجيه أو إرسال البيانات للخادم
+        }
+
+        function updateSteps(step) {
+            // إعادة تعليم جميع الخطوات
+            for (let i = 1; i <= 4; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                stepElement.classList.remove('step-active', 'step-completed', 'bg-blue-600', 'bg-gray-300');
+                
+                if (i < step) {
+                    stepElement.classList.add('step-completed', 'bg-green-500');
+                } else if (i === step) {
+                    stepElement.classList.add('step-active', 'bg-blue-600');
+                } else {
+                    stepElement.classList.add('bg-gray-300');
+                }
+            }
+        }
+
+        // وظائف التقويم (مبسطة لأغراض العرض)
+        function initializeCalendar() {
+            // هذا مثال مبسط للتقويم
+            // في تطبيق حقيقي، سيكون هناك تقويم كامل مع إدارة التواريخ
+            
+            // إضافة أحداث لأزرار الشهر
+            document.getElementById('prev-month').addEventListener('click', function() {
+                alert('الشهر السابق - في التطبيق الحقيقي سيتغير الشهر');
+            });
+            
+            document.getElementById('next-month').addEventListener('click', function() {
+                alert('الشهر التالي - في التطبيق الحقيقي سيتغير الشهر');
+            });
+            
+            // إضافة أوقات افتراضية
+            const timeSlots = ['08:00 ص', '09:00 ص', '10:00 ص', '11:00 ص', '12:00 م', '01:00 م', '02:00 م', '03:00 م', '04:00 م'];
+            const timeSlotsContainer = document.getElementById('time-slots');
+            
+            // محاكاة اختيار تاريخ
+            setTimeout(() => {
+                timeSlotsContainer.innerHTML = timeSlots.map(time => `
+                    <button class="time-slot py-3 px-4 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200" data-time="${time}">
+                        ${time}
+                    </button>
+                `).join('');
+                
+                // إضافة أحداث للأوقات
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.addEventListener('click', function() {
+                        // إزالة التحديد من جميع الأوقات
+                        document.querySelectorAll('.time-slot').forEach(s => {
+                            s.classList.remove('selected', 'bg-blue-600', 'text-white');
+                        });
+                        
+                        // تحديد الوقت المختار
+                        this.classList.add('selected', 'bg-blue-600', 'text-white');
+                        
+                        appointmentData.time = this.dataset.time;
+                        appointmentData.date = 'السبت 15 ديسمبر 2024'; // تاريخ افتراضي
+                    });
+                });
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

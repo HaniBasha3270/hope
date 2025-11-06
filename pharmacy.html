@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيدلية - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pharmacy-card {
+            transition: all 0.3s ease;
+        }
+        .pharmacy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .medicine-category {
+            border-right: 4px solid;
+        }
+        .medicine-category.prescription {
+            border-right-color: #ef4444;
+        }
+        .medicine-category.otc {
+            border-right-color: #3b82f6;
+        }
+        .medicine-category.herbal {
+            border-right-color: #10b981;
+        }
+        .medicine-category.supplements {
+            border-right-color: #f59e0b;
+        }
+        .medicine-category.medical-devices {
+            border-right-color: #8b5cf6;
+        }
+        .prescription-status {
+            position: relative;
+            padding-right: 2rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .status-pending {
+            background-color: #f59e0b;
+        }
+        .status-ready {
+            background-color: #10b981;
+        }
+        .status-collected {
+            background-color: #3b82f6;
+        }
+        .status-expired {
+            background-color: #ef4444;
+        }
+        .medicine-item {
+            transition: all 0.3s ease;
+        }
+        .medicine-item:hover {
+            background-color: #f8fafc;
+        }
+        .category-icon {
+            transition: all 0.3s ease;
+        }
+        .category-icon:hover {
+            transform: scale(1.1);
+        }
+        .prescription-process {
+            position: relative;
+        }
+        .prescription-process::before {
+            content: '';
+            position: absolute;
+            right: 1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        .process-step {
+            position: relative;
+            z-index: 10;
+        }
+        .step-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .step-completed {
+            background-color: #10b981;
+            color: white;
+        }
+        .filter-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stock-low {
+            background-color: #fef3f2;
+            border-right: 4px solid #ef4444;
+        }
+        .stock-medium {
+            background-color: #fffbeb;
+            border-right: 4px solid #f59e0b;
+        }
+        .stock-high {
+            background-color: #f0fdf4;
+            border-right: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:0123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="pharmacy.html" class="text-blue-800 font-semibold">الصيدلية</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">صيدلية المستشفى</h1>
+            <p class="text-xl max-w-2xl mx-auto">أدوية أصلية وخدمة صيدلانية متكاملة على مدار 24 ساعة</p>
+        </div>
+    </section>
+
+    <!-- إحصائيات الصيدلية -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">5000+</div>
+                    <div class="text-gray-600">نوع دواء</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2">24/7</div>
+                    <div class="text-gray-600">خدمة مستمرة</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">15</div>
+                    <div class="text-gray-600">صيدلي معتمد</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-orange-600 mb-2">30</div>
+                    <div class="text-gray-600">دقيقة متوسط الانتظار</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات الصيدلية -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">خدمات الصيدلية</h2>
+                <p class="text-gray-600 text-lg">خدمات صيدلانية متكاملة لتلبية جميع احتياجاتكم الدوائية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-prescription-bottle text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">صرف الوصفات</h3>
+                    <p class="text-gray-600 mb-4">صرف الوصفات الطبية بدقة مع إرشادات الاستخدام المناسبة</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-capsules text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الأدوية بدون وصفة</h3>
+                    <p class="text-gray-600 mb-4">مجموعة واسعة من الأدوية المتاحة بدون وصفة طبية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض الأدوية <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">استشارات صيدلانية</h3>
+                    <p class="text-gray-600 mb-4">استشارات متخصصة حول الأدوية والتفاعلات الدوائية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        احجز استشارة <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-syringe text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">مستلزمات طبية</h3>
+                    <p class="text-gray-600 mb-4">أجهزة طبية ومستلزمات العناية بالصحة والجروح</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض المنتجات <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- البحث عن الأدوية -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-blue-50 rounded-2xl p-8 text-center">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-4">ابحث عن الدواء</h2>
+                    <p class="text-gray-600 mb-6">ابحث عن الأدوية المتاحة وتحقق من التفاعلات الدوائية</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1 relative">
+                            <input type="text" id="searchMedicine" placeholder="اسم الدواء أو المادة الفعالة..." 
+                                   class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300 whitespace-nowrap">
+                            <i class="fas fa-search ml-2"></i>
+                            بحث
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفئات الدوائية -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">الفئات الدوائية</h2>
+                <p class="text-gray-600 text-lg">استكشف مجموعاتنا الدوائية المتنوعة والمنظمة</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-heartbeat text-red-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">أمراض القلب</span>
+                </div>
+
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-brain text-blue-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">الأعصاب</span>
+                </div>
+
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-lungs text-green-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">الجهاز التنفسي</span>
+                </div>
+
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-pills text-purple-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">المضادات الحيوية</span>
+                </div>
+
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-allergies text-orange-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">الحساسية</span>
+                </div>
+
+                <div class="category-icon bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-capsules text-pink-600"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-800">المسكنات</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأدوية المتاحة -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-blue-800">الأدوية المتاحة</h2>
+                <div class="flex gap-2">
+                    <button class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-50 transition filter-active" data-filter="all">
+                        الكل
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="prescription">
+                        بوصفة
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="otc">
+                        بدون وصفة
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="medicinesGrid">
+                <!-- دواء 1 -->
+                <div class="pharmacy-card medicine-category prescription bg-white rounded-2xl shadow-lg overflow-hidden" data-category="prescription">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">لوسارتان 50 مجم</h3>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">بوصفة</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            لعلاج ارتفاع ضغط الدم وفشل القلب. يحجب مستقبلات الأنجيوتنسين الثاني.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">المادة الفعالة:</span>
+                                <span class="font-semibold">Losartan</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشكل الدوائي:</span>
+                                <span class="font-semibold">أقراص</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشركة:</span>
+                                <span class="font-semibold">فايزر</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">85 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التوفر:</span>
+                                <span class="font-semibold text-green-600">متوفر</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                            إضافة إلى السلة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- دواء 2 -->
+                <div class="pharmacy-card medicine-category otc bg-white rounded-2xl shadow-lg overflow-hidden" data-category="otc">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">بانادول أزرق</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">بدون وصفة</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            مسكن للألم وخافض للحرارة. مناسب للبالغين والأطفال فوق 12 سنة.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">المادة الفعالة:</span>
+                                <span class="font-semibold">Paracetamol</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشكل الدوائي:</span>
+                                <span class="font-semibold">أقراص</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشركة:</span>
+                                <span class="font-semibold">جلاكسميثكلين</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">15 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التوفر:</span>
+                                <span class="font-semibold text-green-600">متوفر</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                            إضافة إلى السلة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- دواء 3 -->
+                <div class="pharmacy-card medicine-category prescription stock-low bg-white rounded-2xl shadow-lg overflow-hidden" data-category="prescription">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">فينتوين 100 مجم</h3>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">بوصفة</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            لعلاج نوبات الصرع والاضطرابات التشنجية. ينتمي لمجموعة الهيدانتوئينات.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">المادة الفعالة:</span>
+                                <span class="font-semibold">Phenytoin</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشكل الدوائي:</span>
+                                <span class="font-semibold">كبسولات</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الشركة:</span>
+                                <span class="font-semibold">فايزر</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">120 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التوفر:</span>
+                                <span class="font-semibold text-red-600">كمية محدودة</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                            إضافة إلى السلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر تحميل المزيد -->
+            <div class="text-center mt-12">
+                <button id="loadMore" class="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    <i class="fas fa-plus ml-2"></i>
+                    تحميل المزيد من الأدوية
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- متابعة الوصفات -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">متابعة الوصفات الطبية</h2>
+                <p class="text-gray-600 text-lg">تابع حالة وصفتك الطبية من التحضير حتى التسليم</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4">رقم الوصفة: <span class="text-blue-600">RX-2024-005678</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">اسم المريض</p>
+                            <p class="font-semibold text-blue-800">أحمد محمد</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">الطبيب المعالج</p>
+                            <p class="font-semibold text-green-800">د. أحمد محمد - أمراض القلب</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">الحالة الحالية</p>
+                            <p class="font-semibold text-purple-800">جاهز للصرف</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تقدم الوصفة -->
+                <div class="prescription-process space-y-8">
+                    <div class="process-step flex items-start">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">استلام الوصفة</h4>
+                            <p class="text-gray-600">تم استلام الوصفة الطبية وتحويلها للصيدلية</p>
+                            <p class="text-gray-500 text-sm mt-1">10:15 ص - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step flex items-start">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">مراجعة الصيدلي</h4>
+                            <p class="text-gray-600">تمت مراجعة الوصفة والتحقق من التفاعلات الدوائية</p>
+                            <p class="text-gray-500 text-sm mt-1">10:30 ص - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step flex items-start">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">تحضير الأدوية</h4>
+                            <p class="text-gray-600">تم تحضير جميع الأدوية المطلوبة في الوصفة</p>
+                            <p class="text-gray-500 text-sm mt-1">10:45 ص - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step flex items-start">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-active">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">جاهز للصرف</h4>
+                            <p class="text-gray-600">الوصفة جاهزة للصرف، يمكنك التوجه للصيدلية</p>
+                            <p class="text-gray-500 text-sm mt-1">جاهز الآن</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-green-50 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-green-600 text-xl ml-3"></i>
+                        <div>
+                            <p class="text-green-800 font-semibold">الوصفة جاهزة للاستلام</p>
+                            <p class="text-green-600 text-sm">يرجى التوجه إلى صيدلية المستشفى مع بطاقة الهوية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاستشارات الصيدلانية -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">استشارات صيدلانية</h2>
+                <p class="text-gray-600 text-lg">استشارات متخصصة من صيادلة معتمدين</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-pills text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">تفاعلات الأدوية</h3>
+                    <p class="text-gray-600 mb-4">استشارات حول التفاعلات بين الأدوية والطعام والمكملات</p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                        احجز استشارة
+                    </button>
+                </div>
+
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-baby text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">أدوية الأطفال</h3>
+                    <p class="text-gray-600 mb-4">استشارات متخصصة حول جرعات الأطفال والرضع</p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                        احجز استشارة
+                    </button>
+                </div>
+
+                <div class="pharmacy-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-injured text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الأمراض المزمنة</h3>
+                    <p class="text-gray-600 mb-4">إدارة الأدوية للأمراض المزمنة مثل السكري والضغط</p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                        احجز استشارة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="pharmacy.html" class="text-blue-200 hover:text-white">الصيدلية</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة الفلاتر والبحث
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const medicineCards = document.querySelectorAll('.pharmacy-card');
+            const searchInput = document.getElementById('searchMedicine');
+            const loadMoreBtn = document.getElementById('loadMore');
+
+            // تطبيق الفلاتر
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterBtns.forEach(b => {
+                        b.classList.remove('filter-active', 'bg-blue-600', 'text-white');
+                        b.classList.add('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+                    });
+
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('filter-active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+
+                    const filter = this.dataset.filter;
+                    filterMedicines(filter);
+                });
+            });
+
+            // البحث في الأدوية
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-btn.filter-active').dataset.filter;
+                
+                filterMedicines(activeFilter, searchTerm);
+            });
+
+            // وظيفة التصفية
+            function filterMedicines(filter, searchTerm = '') {
+                medicineCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p.text-gray-600').textContent.toLowerCase();
+                    
+                    const matchesCategory = filter === 'all' || category === filter;
+                    const matchesSearch = searchTerm === '' || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                    
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // تحميل المزيد من الأدوية
+            loadMoreBtn.addEventListener('click', function() {
+                // في التطبيق الحقيقي، هنا سيتم جلب المزيد من الأدوية من الخادم
+                alert('سيتم تحميل المزيد من الأدوية في التطبيق الحقيقي');
+            });
+
+            // تأثيرات دخول العناصر
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // محاكاة تحديث حالة الوصفات
+            function updatePrescriptionStatus() {
+                const statusElements = document.querySelectorAll('.prescription-status');
+                
+                statusElements.forEach(element => {
+                    const random = Math.random();
+                    const statusDot = element.querySelector('.status-dot');
+                    const statusText = element.querySelector('span');
+                    
+                    if (random < 0.3) {
+                        element.className = 'prescription-status bg-orange-50 rounded-lg p-3';
+                        statusDot.className = 'status-dot status-pending';
+                        statusText.textContent = 'قيد التحضير';
+                        statusText.className = 'text-orange-800 font-semibold';
+                    } else if (random < 0.6) {
+                        element.className = 'prescription-status bg-green-50 rounded-lg p-3';
+                        statusDot.className = 'status-dot status-ready';
+                        statusText.textContent = 'جاهز للصرف';
+                        statusText.className = 'text-green-800 font-semibold';
+                    } else if (random < 0.8) {
+                        element.className = 'prescription-status bg-blue-50 rounded-lg p-3';
+                        statusDot.className = 'status-dot status-collected';
+                        statusText.textContent = 'تم الصرف';
+                        statusText.className = 'text-blue-800 font-semibold';
+                    } else {
+                        element.className = 'prescription-status bg-red-50 rounded-lg p-3';
+                        statusDot.className = 'status-dot status-expired';
+                        statusText.textContent = 'منتهي الصلاحية';
+                        statusText.className = 'text-red-800 font-semibold';
+                    }
+                });
+            }
+
+            // تحديث حالة الوصفات كل دقيقة
+            setInterval(updatePrescriptionStatus, 60000);
+        });
+    </script>
+</body>
+</html>

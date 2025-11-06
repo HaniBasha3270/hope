@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .timeline-item {
+            position: relative;
+            padding-right: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3b82f6;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3b82f6;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .value-card {
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            transform: scale(1.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="about.html" class="text-blue-800 font-semibold">من نحن</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-blue-600">اتصل بنا</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">من نحن</h1>
+            <p class="text-xl max-w-2xl mx-auto">رحلة تميز في عالم الرعاية الصحية منذ أكثر من 15 عاماً</p>
+        </div>
+    </section>
+
+    <!-- نبذة عن المستشفى -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-6">مستشفى الأمل: رائدة في الرعاية الصحية</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        منذ تأسيسنا في عام 2009، ونحن نسعى لتحقيق رؤية واحدة: تقديم رعاية صحية استثنائية تجمع بين أحدث التقنيات الطبية والرعاية الإنسانية المتميزة. نحن نؤمن بأن كل مريض يستحق أفضل علاج ممكن.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        نمت مستشفى الأمل من عيادة صغيرة إلى أحد أبرز المراكز الطبية في المنطقة، بفضل التزامنا بالتميز والابتكار ورضا المرضى.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-blue-600 mb-1">15+</div>
+                            <div class="text-gray-600">عام من الخبرة</div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-green-600 mb-1">50+</div>
+                            <div class="text-gray-600">طبيب متخصص</div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-purple-600 mb-1">100K+</div>
+                            <div class="text-gray-600">مريض راضٍ</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-blue-100 rounded-2xl p-6">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="مستشفى الأمل" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الرؤية والرسالة والقيم -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">رؤيتنا ورسالتنا وقيمنا</h2>
+                <p class="text-gray-600 text-lg">أسس نرتكز عليها في رحلتنا نحو التميز في الرعاية الصحية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- الرؤية -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center value-card">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-eye text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">رؤيتنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        أن نكون الرائدة في تقديم الرعاية الصحية المتكاملة في المنطقة، من خلال تبني أحدث الابتكارات الطبية وتطوير كوادرنا البشرية لتحقيق أعلى معايير الجودة.
+                    </p>
+                </div>
+
+                <!-- الرسالة -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center value-card">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bullseye text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">رسالتنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        تقديم رعاية صحية شاملة ومتميزة من خلال فريق طبي متخصص وتقنيات متطورة، مع التركيز على راحة المريض ورضاه كأولوية قصوى.
+                    </p>
+                </div>
+
+                <!-- القيم -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center value-card">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">قيمنا</h3>
+                    <div class="space-y-3 text-right">
+                        <div class="flex items-center justify-end">
+                            <span class="text-gray-600 mr-3">التميز</span>
+                            <i class="fas fa-star text-yellow-500"></i>
+                        </div>
+                        <div class="flex items-center justify-end">
+                            <span class="text-gray-600 mr-3">النزاهة</span>
+                            <i class="fas fa-shield-alt text-blue-500"></i>
+                        </div>
+                        <div class="flex items-center justify-end">
+                            <span class="text-gray-600 mr-3">التعاطف</span>
+                            <i class="fas fa-hands-helping text-green-500"></i>
+                        </div>
+                        <div class="flex items-center justify-end">
+                            <span class="text-gray-600 mr-3">الابتكار</span>
+                            <i class="fas fa-lightbulb text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- رحلة التطور -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">رحلة التطور</h2>
+                <p class="text-gray-600 text-lg">محطات مهمة في مسيرة مستشفى الأمل نحو التميز</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- الخط الزمني -->
+                <div class="space-y-8">
+                    <!-- 2009 -->
+                    <div class="timeline-item fade-in">
+                        <div class="bg-blue-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-4">
+                                    2009
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-800">التأسيس</h3>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                بدأت رحلتنا بعيادة صغيرة متخصصة في الأمراض الباطنية، بتجهيزات طبية متواضعة وطاقم طبي مكون من 5 أطباء فقط.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2012 -->
+                    <div class="timeline-item fade-in">
+                        <div class="bg-green-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-4">
+                                    2012
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-800">التوسع الأول</h3>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                افتتاح قسمي الجراحة وأمراض القلب، وإدخال أول جهاز للقسطرة القلبية، مما مثل نقلة نوعية في خدماتنا الطبية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2015 -->
+                    <div class="timeline-item fade-in">
+                        <div class="bg-purple-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-4">
+                                    2015
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-800">مستشفى متكامل</h3>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                تحولنا إلى مستشفى متكامل بافتتاح أقسام الطوارئ والعناية المركزة والأطفال، واستقبال أول حالة ولادة في المستشفى.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2018 -->
+                    <div class="timeline-item fade-in">
+                        <div class="bg-orange-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-4">
+                                    2018
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-800">التميز التقني</h3>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                تركيب أول جهاز رنين مغناطيسي وأجهزة تنظير متطورة، والحصول على الاعتماد الدولي لجودة الخدمات الطبية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2023 -->
+                    <div class="timeline-item fade-in">
+                        <div class="bg-red-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-4">
+                                    2023
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-800">الريادة الإقليمية</h3>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                افتتاح فرع جديد متطور، وإدخال جراحات الروبوت، وتدشين برنامج الزمالات الطبية، وتجاوز حاجز 100 ألف مريض راضٍ.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإنجازات والإحصائيات -->
+    <section class="py-16 bg-gradient-to-l from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">إنجازاتنا بالأرقام</h2>
+                <p class="text-blue-100 text-lg">أرقام تتحدث عن مسيرة التميز والنجاح</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="stats-card text-center">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="patientsCount">0</div>
+                    <div class="text-blue-200">مريض راضٍ</div>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="surgeriesCount">0</div>
+                    <div class="text-blue-200">عملية ناجحة</div>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="doctorsCount">0</div>
+                    <div class="text-blue-200">طبيب متخصص</div>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="departmentsCount">0</div>
+                    <div class="text-blue-200">قسم طبي</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفريق الإداري -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">الفريق الإداري</h2>
+                <p class="text-gray-600 text-lg">عقول استراتيجية تقود مسيرة التميز في مستشفى الأمل</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- المدير العام -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="د. محمد العلي" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-lg font-bold text-blue-800">د. محمد العلي</h3>
+                    <p class="text-blue-600 mb-3">المدير العام</p>
+                    <p class="text-gray-600 text-sm">خبرة 20 عاماً في الإدارة الطبية، حاصل على ماجستير إدارة المستشفيات من جامعة هارفارد.</p>
+                </div>
+
+                <!-- المدير الطبي -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="د. سارة الحربي" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-lg font-bold text-blue-800">د. سارة الحربي</h3>
+                    <p class="text-blue-600 mb-3">المدير الطبي</p>
+                    <p class="text-gray-600 text-sm">استشارية أمراض باطنية، أشرفت على تطوير البروتوكولات العلاجية في المستشفى.</p>
+                </div>
+
+                <!-- مدير التمريض -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="أ. فاطمة السعد" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-lg font-bold text-blue-800">أ. فاطمة السعد</h3>
+                    <p class="text-blue-600 mb-3">مديرة التمريض</p>
+                    <p class="text-gray-600 text-sm">ماجستير في إدارة التمريض، قادت تطوير برامج تدريب الكوادر التمريضية.</p>
+                </div>
+
+                <!-- مدير الجودة -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="م. خالد المري" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-lg font-bold text-blue-800">م. خالد المري</h3>
+                    <p class="text-blue-600 mb-3">مدير الجودة</p>
+                    <p class="text-gray-600 text-sm">خبير في أنظمة الجودة الصحية، حاصل على شهادات عالمية في إدارة الجودة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الشهادات والاعتمادات -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">شهاداتنا واعتماداتنا</h2>
+                <p class="text-gray-600 text-lg">اعتراف دولي بجودة خدماتنا وتميز أدائنا</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800">JCI</h3>
+                    <p class="text-gray-600 text-sm">اللجنة الدولية المشتركة</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800">ISO 9001</h3>
+                    <p class="text-gray-600 text-sm">نظام الجودة العالمي</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800">التميز الطبي</h3>
+                    <p class="text-gray-600 text-sm">وزارة الصحة</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800">جائزة التميز</h3>
+                    <p class="text-gray-600 text-sm">أفضل مستشفى 2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للتواصل -->
+    <section class="py-16 bg-gradient-to-l from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">انضم إلى رحلتنا نحو التميز</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">نحن دائماً نسعى للتعاون مع الكفاءات المتميزة والشركاء الاستراتيجيين</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300">
+                    تواصل معنا
+                </a>
+                <a href="careers.html" class="border border-white text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300">
+                    الوظائف الشاغرة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="about.html" class="text-blue-200 hover:text-white">من نحن</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // عدادات متحركة للإحصائيات
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // تفعيل العدادات عند التمرير
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        let countersAnimated = false;
+
+        function checkCounters() {
+            const statsSection = document.getElementById('patientsCount');
+            if (isElementInViewport(statsSection) && !countersAnimated) {
+                countersAnimated = true;
+                animateCounter(document.getElementById('patientsCount'), 125000, 2000);
+                animateCounter(document.getElementById('surgeriesCount'), 50000, 2000);
+                animateCounter(document.getElementById('doctorsCount'), 52, 2000);
+                animateCounter(document.getElementById('departmentsCount'), 15, 2000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق من العدادات عند التحميل
+            checkCounters();
+            
+            // التحقق من العدادات عند التمرير
+            window.addEventListener('scroll', checkCounters);
+
+            // إضافة تأثيرات للعناصر
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

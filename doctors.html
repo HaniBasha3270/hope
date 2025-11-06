@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أطباؤنا - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .filter-option.active {
+            background-color: #1e40af;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-blue-800 font-semibold">أطباؤنا</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-blue-600">اتصل بنا</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">فريق أطباؤنا</h1>
+            <p class="text-xl max-w-2xl mx-auto">أفضل الأطباء المتخصصين مع خبرات تصل إلى أكثر من 15 عاماً في مجال الطب</p>
+        </div>
+    </section>
+
+    <!-- قسم البحث والتصفية -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                <!-- شريط البحث -->
+                <div class="w-full md:w-1/3">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="ابحث عن طبيب بالاسم أو التخصص..." 
+                               class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- خيارات التصفية -->
+                <div class="w-full md:w-2/3">
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button class="filter-option active px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-50 transition" data-filter="all">الكل</button>
+                        <button class="filter-option px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition" data-filter="cardiology">أمراض القلب</button>
+                        <button class="filter-option px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition" data-filter="pediatrics">طب الأطفال</button>
+                        <button class="filter-option px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition" data-filter="surgery">الجراحة</button>
+                        <button class="filter-option px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition" data-filter="internal">الباطنية</button>
+                        <button class="filter-option px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition" data-filter="orthopedics">العظام</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة الأطباء -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div id="doctorsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- طبيب 1 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="cardiology">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. أحمد محمد" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">أمراض القلب</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. أحمد محمد</h3>
+                        <p class="text-blue-600 mb-3">استشاري أمراض القلب</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>دكتوراه في أمراض القلب - جامعة هارفارد</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.9 (127 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">خبرة 15 عاماً في جراحات القلب المفتوح والقسطرة. حاصل على عدة جوائز طبية عالمية.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طبيب 2 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="pediatrics">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. فاطمة علي" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm">طب الأطفال</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. فاطمة علي</h3>
+                        <p class="text-blue-600 mb-3">استشارية طب الأطفال</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>ماجستير طب الأطفال - جامعة القاهرة</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.8 (94 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">متخصصة في أمراض الأطفال حديثي الولادة والرضع. خبرة 12 عاماً في مستشفيات الأطفال المتخصصة.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طبيب 3 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="surgery">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. خالد إبراهيم" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-purple-600 text-white px-3 py-1 rounded-full text-sm">الجراحة</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. خالد إبراهيم</h3>
+                        <p class="text-blue-600 mb-3">استشاري الجراحة العامة</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>زمالة الجراحة - كلية الجراحين الملكية</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.7 (156 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">متخصص في جراحات المناظير والجراحات الدقيقة. أجرى أكثر من 2000 عملية ناجحة.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طبيب 4 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="internal">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. سارة عبدالله" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm">الباطنية</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. سارة عبدالله</h3>
+                        <p class="text-blue-600 mb-3">استشارية الأمراض الباطنية</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>دكتوراه الأمراض الباطنية - جامعة أكسفورد</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.9 (203 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">متخصصة في أمراض السكري والغدد الصماء. حاصلة على براءة اختراع في علاجات السكري المتقدمة.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طبيب 5 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="orthopedics">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. محمد حسن" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm">العظام</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. محمد حسن</h3>
+                        <p class="text-blue-600 mb-3">استشاري جراحة العظام</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>زمالة جراحة العظام - المعهد الألماني للعظام</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.8 (178 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">متخصص في جراحات المفاصل والعمود الفقري. خبرة 18 عاماً في جراحات العظام المتقدمة.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طبيب 6 -->
+                <div class="doctor-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="cardiology">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="د. ياسمين محمود" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">أمراض القلب</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800">د. ياسمين محمود</h3>
+                        <p class="text-blue-600 mb-3">استشارية قسطرة القلب</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-graduation-cap ml-2"></i>
+                            <span>زمالة قسطرة القلب - مركز تكساس للقلب</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            <span>4.9 (142 تقييم)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">متخصصة في قسطرة القلب التشخيصية والعلاجية. أجرت أكثر من 1500 عملية قسطرة ناجحة.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 text-sm">
+                                حجز موعد
+                            </a>
+                            <a href="doctor-profile.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                الملف الشخصي →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر تحميل المزيد -->
+            <div class="text-center mt-12">
+                <button id="loadMore" class="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    عرض المزيد من الأطباء
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="contact.html" class="text-blue-200 hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // وظائف البحث والتصفية
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const filterOptions = document.querySelectorAll('.filter-option');
+            const doctorCards = document.querySelectorAll('.doctor-card');
+            const loadMoreBtn = document.getElementById('loadMore');
+            
+            let visibleDoctors = 6;
+            const allDoctors = Array.from(doctorCards);
+            
+            // تصفية حسب البحث
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filterDoctors();
+            });
+            
+            // تصفية حسب القسم
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterOptions.forEach(btn => {
+                        btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                        btn.classList.add('border-gray-300', 'text-blue-600', 'hover:bg-gray-100');
+                    });
+                    
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-blue-600', 'hover:bg-gray-100');
+                    
+                    filterDoctors();
+                });
+            });
+            
+            // وظيفة التصفية
+            function filterDoctors() {
+                const activeFilter = document.querySelector('.filter-option.active').dataset.filter;
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                allDoctors.forEach(card => {
+                    const category = card.dataset.category;
+                    const doctorName = card.querySelector('h3').textContent.toLowerCase();
+                    const doctorSpecialty = card.querySelector('p.text-blue-600').textContent.toLowerCase();
+                    
+                    const matchesCategory = activeFilter === 'all' || category === activeFilter;
+                    const matchesSearch = searchTerm === '' || 
+                                         doctorName.includes(searchTerm) || 
+                                         doctorSpecialty.includes(searchTerm);
+                    
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // تحميل المزيد من الأطباء
+            loadMoreBtn.addEventListener('click', function() {
+                visibleDoctors += 3;
+                // في تطبيق حقيقي، هنا ستجلب البيانات من الخادم
+                // هذا مجرد نموذج توضيحي
+                if (visibleDoctors >= allDoctors.length) {
+                    loadMoreBtn.style.display = 'none';
+                }
+                alert('في التطبيق الحقيقي، سيتم تحميل المزيد من الأطباء من الخادم');
+            });
+        });
+    </script>
+</body>
+</html>

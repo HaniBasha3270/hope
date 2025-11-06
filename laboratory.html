@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المختبر والتحاليل - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .lab-card {
+            transition: all 0.3s ease;
+        }
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .test-category {
+            border-right: 4px solid;
+        }
+        .test-category.blood {
+            border-right-color: #ef4444;
+        }
+        .test-category.urine {
+            border-right-color: #3b82f6;
+        }
+        .test-category.genetic {
+            border-right-color: #10b981;
+        }
+        .test-category.microbiology {
+            border-right-color: #f59e0b;
+        }
+        .test-category.hormones {
+            border-right-color: #8b5cf6;
+        }
+        .test-category.radiology {
+            border-right-color: #ec4899;
+        }
+        .result-status {
+            position: relative;
+            padding-right: 2rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .status-pending {
+            background-color: #f59e0b;
+        }
+        .status-completed {
+            background-color: #10b981;
+        }
+        .status-critical {
+            background-color: #ef4444;
+        }
+        .sample-type {
+            transition: all 0.3s ease;
+        }
+        .sample-type:hover {
+            transform: scale(1.05);
+        }
+        .progress-tracker {
+            position: relative;
+        }
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            right: 1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        .progress-step {
+            position: relative;
+            z-index: 10;
+        }
+        .step-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .step-completed {
+            background-color: #10b981;
+            color: white;
+        }
+        .filter-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:0123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="laboratory.html" class="text-blue-800 font-semibold">المختبر</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">المختبر والتحاليل الطبية</h1>
+            <p class="text-xl max-w-2xl mx-auto">نتائج دقيقة وتحاليل متطورة باستخدام أحدث الأجهزة المعملية</p>
+        </div>
+    </section>
+
+    <!-- إحصائيات المختبر -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">500+</div>
+                    <div class="text-gray-600">نوع تحليل</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2">24/7</div>
+                    <div class="text-gray-600">خدمة مستمرة</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">2</div>
+                    <div class="text-gray-600">ساعة متوسط النتائج</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-orange-600 mb-2">99.8%</div>
+                    <div class="text-gray-600">دقة النتائج</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات المختبر -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">خدمات المختبر الطبي</h2>
+                <p class="text-gray-600 text-lg">مجموعة شاملة من التحاليل والفحوصات المخبرية المتخصصة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tint text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">تحاليل الدم</h3>
+                    <p class="text-gray-600 mb-4">فحوصات الدم الشاملة والكيمياء الحيوية ووظائف الأعضاء</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-vial text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">تحاليل البول</h3>
+                    <p class="text-gray-600 mb-4">فحوصات البول الكاملة والتحاليل المجهرية المتخصصة</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dna text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">التحاليل الجينية</h3>
+                    <p class="text-gray-600 mb-4">فحوصات الحمض النووي والوراثة والطب الشخصي</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microscope text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الميكروبيولوجيا</h3>
+                    <p class="text-gray-600 mb-4">زراعة البكتيريا والفطريات وفحوصات الحساسية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الهرمونات</h3>
+                    <p class="text-gray-600 mb-4">فحوصات الغدد الصماء والهرمونات المتخصصة</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="lab-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-x-ray text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الأشعة والتصوير</h3>
+                    <p class="text-gray-600 mb-4">فحوصات الأشعة والموجات فوق الصوتية والمقطعية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        عرض التحاليل <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفلاتر والبحث -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-6 items-center justify-between">
+                <!-- شريط البحث -->
+                <div class="w-full lg:w-1/3">
+                    <div class="relative">
+                        <input type="text" id="searchTests" placeholder="ابحث في التحاليل والفحوصات..." 
+                               class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- فلاتر التصنيف -->
+                <div class="w-full lg:w-2/3">
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-50 transition filter-active" data-filter="all">
+                            جميع التحاليل
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="blood">
+                            تحاليل الدم
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="urine">
+                            تحاليل البول
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="genetic">
+                            التحاليل الجينية
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="hormones">
+                            الهرمونات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة التحاليل -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="testsGrid">
+                <!-- تحليل الدم الشامل -->
+                <div class="lab-card test-category blood bg-white rounded-2xl shadow-lg overflow-hidden" data-category="blood">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">تحليل الدم الشامل (CBC)</h3>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">شائع</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص شامل لمكونات الدم يشمل كريات الدم الحمراء والبيضاء والصفائح الدموية والهيموجلوبين.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">دم وريدي</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">1-2 ساعة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">غير مطلوب</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">75 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تحليل السكر -->
+                <div class="lab-card test-category blood bg-white rounded-2xl shadow-lg overflow-hidden" data-category="blood">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">تحليل السكر في الدم</h3>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">سريع</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            قياس مستوى الجلوكوز في الدم للتشخيص والمتابعة لمرض السكري والحالات المرتبطة به.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">دم وريدي</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">30 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">8-12 ساعة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">45 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تحليل وظائف الكبد -->
+                <div class="lab-card test-category blood bg-white rounded-2xl shadow-lg overflow-hidden" data-category="blood">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">وظائف الكبد (LFT)</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">مهم</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            مجموعة تحاليل لتقييم صحة الكبد ووظائفه من خلال قياس إنزيمات وبروتينات الكبد.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">دم وريدي</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">3-4 ساعات</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">8 ساعات</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">120 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تحليل البول -->
+                <div class="lab-card test-category urine bg-white rounded-2xl shadow-lg overflow-hidden" data-category="urine">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">تحليل البول الكامل</h3>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">روتيني</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص شامل للبول يشمل الخواص الفيزيائية والكيميائية والفحص المجهري للرواسب.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">عينة بول</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">1 ساعة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">غير مطلوب</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">60 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تحاليل الهرمونات -->
+                <div class="lab-card test-category hormones bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hormones">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">هرمونات الغدة الدرقية</h3>
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-semibold">متخصص</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            قياس هرمونات TSH, T3, T4 لتشخيص اضطرابات الغدة الدرقية ومتابعة فعالية العلاج.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">دم وريدي</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">24 ساعة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">غير مطلوب</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">180 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تحاليل جينية -->
+                <div class="lab-card test-category genetic bg-white rounded-2xl shadow-lg overflow-hidden" data-category="genetic">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">الفحص الجيني الشامل</h3>
+                            <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm font-semibold">متقدم</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص متقدم للكشف عن الأمراض الوراثية والاستعداد الجيني للأمراض المزمنة.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">العينة المطلوبة:</span>
+                                <span class="font-semibold">دم أو لعاب</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">2-3 أسابيع</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">الصيام:</span>
+                                <span class="font-semibold">غير مطلوب</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">السعر:</span>
+                                <span class="font-semibold text-green-600">1500 ريال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز التحليل
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر تحميل المزيد -->
+            <div class="text-center mt-12">
+                <button id="loadMore" class="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    <i class="fas fa-plus ml-2"></i>
+                    تحميل المزيد من التحاليل
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- متابعة النتائج -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">متابعة نتائج التحاليل</h2>
+                <p class="text-gray-600 text-lg">تابع حالة تحليلك وخط سير العمل في المختبر</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4">رقم التحليل: <span class="text-blue-600">LAB-2024-001234</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">اسم المريض</p>
+                            <p class="font-semibold text-blue-800">أحمد محمد</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">تاريخ التسليم</p>
+                            <p class="font-semibold text-green-800">15 ديسمبر 2024 - 10:30 ص</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <p class="text-gray-600 text-sm">الحالة الحالية</p>
+                            <p class="font-semibold text-purple-800">تحت التحليل</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تتبع التقدم -->
+                <div class="progress-tracker space-y-8">
+                    <div class="progress-step flex items-start">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">تسجيل العينة</h4>
+                            <p class="text-gray-600">تم تسجيل العينة في النظام وفحصها أولياً</p>
+                            <p class="text-gray-500 text-sm mt-1">10:35 ص - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-step flex items-start">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">بدء التحليل</h4>
+                            <p class="text-gray-600">بدأت عملية التحليل في الأقسام المتخصصة</p>
+                            <p class="text-gray-500 text-sm mt-1">11:00 ص - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-step flex items-start">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg ml-6 step-active">
+                            <i class="fas fa-cog fa-spin"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">تحليل النتائج</h4>
+                            <p class="text-gray-600">جاري تحليل النتائج ومراجعتها من قبل الأخصائي</p>
+                            <p class="text-gray-500 text-sm mt-1">جاري العمل...</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-step flex items-start">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg ml-6">
+                            4
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-blue-800 mb-2">النتائج جاهزة</h4>
+                            <p class="text-gray-600">سيتم إشعارك عند اكتمال التحليل وجاهزية النتائج</p>
+                            <p class="text-gray-500 text-sm mt-1">متوقع: 2:00 م - 15 ديسمبر 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إرشادات قبل التحليل -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">إرشادات قبل إجراء التحاليل</h2>
+                <p class="text-gray-600 text-lg">نصائح مهمة لضمان دقة النتائج وصحة العينات</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="sample-type bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tint text-red-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">تحاليل الدم</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• الصيام 8-12 ساعة إذا مطلوب</li>
+                        <li>• شرب الماء مسموح</li>
+                        <li>• إخبار الطبيب بالأدوية</li>
+                        <li>• تجنب المجهود قبل التحليل</li>
+                    </ul>
+                </div>
+
+                <div class="sample-type bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-vial text-blue-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">تحاليل البول</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• عينة الصباح الأولى</li>
+                        <li>• نظافة المنطقة</li>
+                        <li>• منتصف التبول</li>
+                        <li>• تسليم العينة فوراً</li>
+                    </ul>
+                </div>
+
+                <div class="sample-type bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dna text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">تحاليل جينية</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• لا تحتاج صيام</li>
+                        <li>• تجنب الطعام قبل ساعة</li>
+                        <li>• المضمضة قبل اللعاب</li>
+                        <li>• الموافقة الخطية</li>
+                    </ul>
+                </div>
+
+                <div class="sample-type bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microscope text-orange-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">زراعة الميكروبات</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• قبل المضادات الحيوية</li>
+                        <li>• عينة معقمة</li>
+                        <li>• نقل سريع للمختبر</li>
+                        <li>• معلومات الأعراض</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="laboratory.html" class="text-blue-200 hover:text-white">المختبر</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة الفلاتر والبحث
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const testCards = document.querySelectorAll('.lab-card');
+            const searchInput = document.getElementById('searchTests');
+            const loadMoreBtn = document.getElementById('loadMore');
+
+            // تطبيق الفلاتر
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterBtns.forEach(b => {
+                        b.classList.remove('filter-active', 'bg-blue-600', 'text-white');
+                        b.classList.add('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+                    });
+
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('filter-active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+
+                    const filter = this.dataset.filter;
+                    filterTests(filter);
+                });
+            });
+
+            // البحث في التحاليل
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-btn.filter-active').dataset.filter;
+                
+                filterTests(activeFilter, searchTerm);
+            });
+
+            // وظيفة التصفية
+            function filterTests(filter, searchTerm = '') {
+                testCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p.text-gray-600').textContent.toLowerCase();
+                    
+                    const matchesCategory = filter === 'all' || category === filter;
+                    const matchesSearch = searchTerm === '' || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                    
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // تحميل المزيد من التحاليل
+            loadMoreBtn.addEventListener('click', function() {
+                // في التطبيق الحقيقي، هنا سيتم جلب المزيد من التحاليل من الخادم
+                alert('سيتم تحميل المزيد من التحاليل في التطبيق الحقيقي');
+            });
+
+            // تأثيرات دخول العناصر
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // محاكاة تحديث تقدم التحليل
+            function simulateLabProgress() {
+                const steps = document.querySelectorAll('.progress-step');
+                let currentStep = 2; // الخطوة الثالثة نشطة
+                
+                // في التطبيق الحقيقي، هنا سيتم تحديث التقدم من الخادم
+                console.log('تحديث تقدم التحليل...');
+            }
+
+            // تحديث التقدم كل 30 ثانية
+            setInterval(simulateLabProgress, 30000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأشعة والتصوير - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .radiology-card {
+            transition: all 0.3s ease;
+        }
+        .radiology-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .scan-type {
+            border-right: 4px solid;
+        }
+        .scan-type.mri {
+            border-right-color: #3b82f6;
+        }
+        .scan-type.ct {
+            border-right-color: #10b981;
+        }
+        .scan-type.xray {
+            border-right-color: #f59e0b;
+        }
+        .scan-type.ultrasound {
+            border-right-color: #8b5cf6;
+        }
+        .scan-type.mammogram {
+            border-right-color: #ec4899;
+        }
+        .scan-type.fluoroscopy {
+            border-right-color: #ef4444;
+        }
+        .appointment-status {
+            position: relative;
+            padding-right: 2rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .status-scheduled {
+            background-color: #3b82f6;
+        }
+        .status-in-progress {
+            background-color: #f59e0b;
+        }
+        .status-completed {
+            background-color: #10b981;
+        }
+        .status-cancelled {
+            background-color: #ef4444;
+        }
+        .preparation-step {
+            transition: all 0.3s ease;
+        }
+        .preparation-step:hover {
+            transform: scale(1.05);
+        }
+        .machine-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .tech-card {
+            transition: all 0.3s ease;
+        }
+        .tech-card:hover {
+            transform: translateY(-3px);
+        }
+        .filter-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .radiation-level {
+            position: relative;
+        }
+        .radiation-low {
+            background-color: #f0fdf4;
+            border-right: 4px solid #10b981;
+        }
+        .radiation-medium {
+            background-color: #fffbeb;
+            border-right: 4px solid #f59e0b;
+        }
+        .radiation-high {
+            background-color: #fef3f2;
+            border-right: 4px solid #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:0123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="radiology.html" class="text-blue-800 font-semibold">الأشعة</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">قسم الأشعة والتصوير</h1>
+            <p class="text-xl max-w-2xl mx-auto">أحدث أجهزة التصوير الطبي وتقنيات التشخيص الدقيق</p>
+        </div>
+    </section>
+
+    <!-- إحصائيات القسم -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">15+</div>
+                    <div class="text-gray-600">نوع فحص</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2">24/7</div>
+                    <div class="text-gray-600">خدمة الطوارئ</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">30</div>
+                    <div class="text-gray-600">دقيقة متوسط الانتظار</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-orange-600 mb-2">99.5%</div>
+                    <div class="text-gray-600">دقة التشخيص</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات التصوير -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">خدمات التصوير الطبي</h2>
+                <p class="text-gray-600 text-lg">مجموعة شاملة من فحوصات التصوير التشخيصي المتقدمة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-magnet text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الرنين المغناطيسي (MRI)</h3>
+                    <p class="text-gray-600 mb-4">تصوير مفصل للأنسجة الرخوة والمفاصل والدماغ بدون إشعاع</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-layer-group text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الأشعة المقطعية (CT)</h3>
+                    <p class="text-gray-600 mb-4">تصوير ثلاثي الأبعاد دقيق للعظام والأعضاء الداخلية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bone text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الأشعة السينية (X-Ray)</h3>
+                    <p class="text-gray-600 mb-4">فحص سريع للعظام والكسور والصدر والأسنان</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wave-square text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">الموجات فوق الصوتية</h3>
+                    <p class="text-gray-600 mb-4">تصوير آمن للحوامل والأعضاء الداخلية بدون إشعاع</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-female text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">ماموجرام الثدي</h3>
+                    <p class="text-gray-600 mb-4">فحص دوري للكشف المبكر عن سرطان الثدي</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="radiology-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-video text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">التصوير الفلوروسكوبي</h3>
+                    <p class="text-gray-600 mb-4">تصوير متحرك للجهاز الهضمي والقلب والأوعية</p>
+                    <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                        معرفة المزيد <i class="fas fa-arrow-left ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفلاتر والبحث -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-6 items-center justify-between">
+                <!-- شريط البحث -->
+                <div class="w-full lg:w-1/3">
+                    <div class="relative">
+                        <input type="text" id="searchScans" placeholder="ابحث في فحوصات الأشعة..." 
+                               class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- فلاتر التصنيف -->
+                <div class="w-full lg:w-2/3">
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-50 transition filter-active" data-filter="all">
+                            جميع الفحوصات
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="mri">
+                            الرنين المغناطيسي
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="ct">
+                            الأشعة المقطعية
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="xray">
+                            الأشعة السينية
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition" data-filter="ultrasound">
+                            الموجات الصوتية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فحوصات الأشعة -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="scansGrid">
+                <!-- فحص الرنين المغناطيسي -->
+                <div class="radiology-card scan-type mri bg-white rounded-2xl shadow-lg overflow-hidden" data-category="mri">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">الرنين المغناطيسي للدماغ</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">بدون إشعاع</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص دقيق للدماغ والجهاز العصبي يكشف الأورام والسكتات والإصابات.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">30-45 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">إزالة المعادن</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">1200 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">24-48 ساعة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فحص الأشعة المقطعية -->
+                <div class="radiology-card scan-type ct radiation-medium bg-white rounded-2xl shadow-lg overflow-hidden" data-category="ct">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">الأشعة المقطعية للبطن</h3>
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-semibold">إشعاع متوسط</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            تصوير ثلاثي الأبعاد للأعضاء البطنية يكشف الأورام والإصابات والالتهابات.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">15-20 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">صيام 4-6 ساعات</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">800 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">24 ساعة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فحص الأشعة السينية -->
+                <div class="radiology-card scan-type xray radiation-low bg-white rounded-2xl shadow-lg overflow-hidden" data-category="xray">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">أشعة الصدر</h3>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">إشعاع منخفض</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص سريع للرئتين والقلب يكشف الالتهابات والأورام ومشاكل العظام.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">5-10 دقائق</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">لا يحتاج تجهيز</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">150 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">2-4 ساعات</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فحص الموجات فوق الصوتية -->
+                <div class="radiology-card scan-type ultrasound bg-white rounded-2xl shadow-lg overflow-hidden" data-category="ultrasound">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">موجات البطن والحوض</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">بدون إشعاع</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص آمن للكبد والكلى والمرارة والمبايض يكشف الأمراض والتشوهات.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">20-30 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">امتلاء المثانة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">350 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">4-6 ساعات</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فحص الماموجرام -->
+                <div class="radiology-card scan-type mammogram radiation-low bg-white rounded-2xl shadow-lg overflow-hidden" data-category="mammogram">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">ماموجرام الثدي</h3>
+                            <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm font-semibold">إشعاع منخفض</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص وقائي للكشف المبكر عن سرطان الثدي والتغيرات غير الطبيعية.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">15-20 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">لا يحتاج تجهيز</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">450 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">48 ساعة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فحص التصوير الفلوروسكوبي -->
+                <div class="radiology-card scan-type fluoroscopy radiation-high bg-white rounded-2xl shadow-lg overflow-hidden" data-category="fluoroscopy">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">تصوير البلعوم والمريء</h3>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">إشعاع عالي</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            فحص ديناميكي لعملية البلع وحركة المريء باستخدام صبغة الباريوم.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة الفحص:</span>
+                                <span class="font-semibold">30-45 دقيقة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التجهيز:</span>
+                                <span class="font-semibold">صيام 8 ساعات</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">التكلفة:</span>
+                                <span class="font-semibold text-green-600">600 ريال</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">مدة النتيجة:</span>
+                                <span class="font-semibold">24 ساعة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                                حجز موعد
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-2 rounded-lg font-semibold transition duration-300">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر تحميل المزيد -->
+            <div class="text-center mt-12">
+                <button id="loadMore" class="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    <i class="fas fa-plus ml-2"></i>
+                    تحميل المزيد من الفحوصات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأجهزة المتقدمة -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">أجهزتنا المتقدمة</h2>
+                <p class="text-gray-600 text-lg">أحدث تقنيات التصوير الطبي من شركات عالمية رائدة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="machine-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-magnet text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">رنين مغناطيسي 3 تسلا</h3>
+                    <p class="text-blue-100 mb-4">Siemens Magnetom Skyra - دقة عالية للجهاز العصبي</p>
+                    <div class="bg-white/20 rounded-lg p-3">
+                        <p class="text-sm">أعلى دقة للأنسجة الرخوة</p>
+                    </div>
+                </div>
+
+                <div class="machine-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-layer-group text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ماسح مقطعي 640 شريحة</h3>
+                    <p class="text-blue-100 mb-4">Canon Aquilion ONE - سرعة فائقة ودقة متناهية</p>
+                    <div class="bg-white/20 rounded-lg p-3">
+                        <p class="text-sm">تصوير القلب في نبضة واحدة</p>
+                    </div>
+                </div>
+
+                <div class="machine-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wave-square text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">موجات فوق صوتية 4D</h3>
+                    <p class="text-blue-100 mb-4">GE Voluson E10 - تصوير حي للجنين والأعضاء</p>
+                    <div class="bg-white/20 rounded-lg p-3">
+                        <p class="text-sm">رؤية ثلاثية الأبعاد متحركة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إرشادات التحضير -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">إرشادات التحضير للفحص</h2>
+                <p class="text-gray-600 text-lg">نصائح مهمة لضمان نجاح الفحص ودقة النتائج</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="preparation-step bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-blue-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">الصيام</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• 4-6 ساعات للأشعة المقطعية</li>
+                        <li>• 8 ساعات للرنين مع التباين</li>
+                        <li>• الماء مسموح في معظم الحالات</li>
+                    </ul>
+                </div>
+
+                <div class="preparation-step bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tshirt text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">الملابس</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• ملابس فضفاضة ومريحة</li>
+                        <li>• إزالة المجوهرات والمعادن</li>
+                        <li>• ملابس خاصة متوفرة</li>
+                    </ul>
+                </div>
+
+                <div class="preparation-step bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-pills text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">الأدوية</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• الاستمرار في الأدوية العادية</li>
+                        <li>• إخبار الطبيب بالحساسية</li>
+                        <li>• إحضار قائمة الأدوية</li>
+                    </ul>
+                </div>
+
+                <div class="preparation-step bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-medical text-orange-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">المستندات</h3>
+                    <ul class="text-gray-600 text-sm space-y-2 text-right">
+                        <li>• بطاقة الهوية</li>
+                        <li>• التصاريح الطبية السابقة</li>
+                        <li>• تحاليل الدم الحديثة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفريق الفني -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">فريقنا الفني</h2>
+                <p class="text-gray-600 text-lg">أخصائيو أشعة معتمدون بخبرات واسعة في التشخيص الدقيق</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="tech-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="أخصائي أشعة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">د. محمد السعد</h3>
+                    <p class="text-blue-600 text-sm mb-3">استشاري أشعة تشخيصية</p>
+                    <p class="text-gray-600 text-sm">خبرة 15 عاماً في التصوير العصبي</p>
+                </div>
+
+                <div class="tech-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="أخصائية أشعة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">د. فاطمة الحربي</h3>
+                    <p class="text-blue-600 text-sm mb-3">استشارية أشعة نسائية</p>
+                    <p class="text-gray-600 text-sm">متخصصة في تصوير الثدي والحوامل</p>
+                </div>
+
+                <div class="tech-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="فني أشعة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">أ. خالد المري</h3>
+                    <p class="text-blue-600 text-sm mb-3">فني أشعة معتمد</p>
+                    <p class="text-gray-600 text-sm">خبرة في أجهزة الرنين المغناطيسي</p>
+                </div>
+
+                <div class="tech-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="فنية أشعة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">أ. نورة القحطاني</h3>
+                    <p class="text-blue-600 text-sm mb-3">فنية موجات فوق صوتية</p>
+                    <p class="text-gray-600 text-sm">متخصصة في تصوير الأطفال والرضع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="radiology.html" class="text-blue-200 hover:text-white">الأشعة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة الفلاتر والبحث
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const scanCards = document.querySelectorAll('.radiology-card');
+            const searchInput = document.getElementById('searchScans');
+            const loadMoreBtn = document.getElementById('loadMore');
+
+            // تطبيق الفلاتر
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterBtns.forEach(b => {
+                        b.classList.remove('filter-active', 'bg-blue-600', 'text-white');
+                        b.classList.add('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+                    });
+
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('filter-active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+
+                    const filter = this.dataset.filter;
+                    filterScans(filter);
+                });
+            });
+
+            // البحث في الفحوصات
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-btn.filter-active').dataset.filter;
+                
+                filterScans(activeFilter, searchTerm);
+            });
+
+            // وظيفة التصفية
+            function filterScans(filter, searchTerm = '') {
+                scanCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p.text-gray-600').textContent.toLowerCase();
+                    
+                    const matchesCategory = filter === 'all' || category === filter;
+                    const matchesSearch = searchTerm === '' || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                    
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // تحميل المزيد من الفحوصات
+            loadMoreBtn.addEventListener('click', function() {
+                // في التطبيق الحقيقي، هنا سيتم جلب المزيد من الفحوصات من الخادم
+                alert('سيتم تحميل المزيد من الفحوصات في التطبيق الحقيقي');
+            });
+
+            // تأثيرات دخول العناصر
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

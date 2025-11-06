@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .map-container {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .floating-label {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus + .floating-label,
+        .form-input:not(:placeholder-shown) + .floating-label {
+            transform: translateY(-25px) scale(0.85);
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                    <a href="contact.html" class="text-blue-800 font-semibold">اتصل بنا</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">اتصل بنا</h1>
+            <p class="text-xl max-w-2xl mx-auto">نحن هنا لمساعدتك. تواصل معنا لأي استفسار أو حجز موعد</p>
+        </div>
+    </section>
+
+    <!-- معلومات الاتصال -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- هاتف -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-phone-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">اتصل بنا</h3>
+                    <div class="space-y-3">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-1">الاستفسارات العامة</p>
+                            <a href="tel:0123456789" class="text-blue-600 font-semibold text-lg hover:text-blue-800">0123456789</a>
+                        </div>
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-1">طوارئ 24 ساعة</p>
+                            <a href="tel:0123456789" class="text-red-600 font-semibold text-lg hover:text-red-800">0123456789</a>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-1">حجز المواعيد</p>
+                            <a href="tel:0123456789" class="text-green-600 font-semibold text-lg hover:text-green-800">0123456789</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- عنوان -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">زورونا</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-700 font-semibold">المقر الرئيسي</p>
+                            <p class="text-gray-600 mt-2">شارع الملك فهد، حي العليا<br>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-700 font-semibold">الفرع الثاني</p>
+                            <p class="text-gray-600 mt-2">حي النخيل، طريق الأمير تركي<br>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بريد إلكتروني -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-envelope text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">البريد الإلكتروني</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-2">الاستفسارات العامة</p>
+                            <a href="mailto:info@al-amal.com" class="text-blue-600 font-semibold hover:text-blue-800">info@al-amal.com</a>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-2">شكاوى ومقترحات</p>
+                            <a href="mailto:complaints@al-amal.com" class="text-blue-600 font-semibold hover:text-blue-800">complaints@al-amal.com</a>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-600 mb-2">التوظيف</p>
+                            <a href="mailto:careers@al-amal.com" class="text-blue-600 font-semibold hover:text-blue-800">careers@al-amal.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ساعات العمل -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clock text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">ساعات العمل</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-700 font-semibold">العيادات الخارجية</p>
+                            <p class="text-gray-600">السبت - الخميس: 8 ص - 10 م</p>
+                            <p class="text-gray-600">الجمعة: 4 م - 10 م</p>
+                        </div>
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <p class="text-gray-700 font-semibold">قسم الطوارئ</p>
+                            <p class="text-red-600 font-semibold">مفتوح 24 ساعة</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-700 font-semibold">الصيدلية</p>
+                            <p class="text-gray-600">24 ساعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج الاتصال والخرائط -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- نموذج الاتصال -->
+                <div>
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6">أرسل رسالة</h2>
+                    <p class="text-gray-600 mb-8">سنكون سعداء بالرد على استفساراتك في أقرب وقت ممكن. املأ النموذج وسنتواصل معك خلال 24 ساعة.</p>
+                    
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="relative">
+                                <input type="text" id="firstName" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder=" ">
+                                <label for="firstName" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">الاسم الأول</label>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="lastName" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder=" ">
+                                <label for="lastName" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">اسم العائلة</label>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="relative">
+                                <input type="email" id="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder=" ">
+                                <label for="email" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">البريد الإلكتروني</label>
+                            </div>
+                            <div class="relative">
+                                <input type="tel" id="phone" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder=" ">
+                                <label for="phone" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">رقم الهاتف</label>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <select id="department" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 appearance-none bg-white">
+                                <option value="">اختر القسم</option>
+                                <option value="cardiology">أمراض القلب</option>
+                                <option value="pediatrics">طب الأطفال</option>
+                                <option value="surgery">الجراحة</option>
+                                <option value="emergency">الطوارئ</option>
+                                <option value="administration">الإدارة</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                            <label for="department" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">القسم</label>
+                            <i class="fas fa-chevron-down absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        
+                        <div class="relative">
+                            <select id="subject" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 appearance-none bg-white">
+                                <option value="">اختر نوع الاستفسار</option>
+                                <option value="appointment">حجز موعد</option>
+                                <option value="information">استفسار عن خدمة</option>
+                                <option value="complaint">شكوى</option>
+                                <option value="suggestion">اقتراح</option>
+                                <option value="career">توظيف</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                            <label for="subject" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">نوع الاستفسار</label>
+                            <i class="fas fa-chevron-down absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        
+                        <div class="relative">
+                            <textarea id="message" rows="5" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" placeholder=" "></textarea>
+                            <label for="message" class="floating-label absolute right-4 top-3 text-gray-500 bg-white px-1">الرسالة</label>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="consent" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 ml-3">
+                            <label for="consent" class="text-gray-600 text-sm">أوافق على سياسة الخصوصية وشروط الاستخدام</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg font-semibold text-lg transition duration-300 flex items-center justify-center">
+                            <i class="fas fa-paper-plane ml-2"></i>
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- الخرائط ومعلومات إضافية -->
+                <div>
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6">مواقعنا</h2>
+                    
+                    <!-- خريطة رئيسية -->
+                    <div class="mb-8">
+                        <div class="map-container rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-4xl mb-3"></i>
+                                <p class="text-xl">خريطة الموقع التفاعلية</p>
+                                <p class="text-blue-100 mt-2">(في التطبيق الحقيقي، ستكون هنا خريطة جوجل تفاعلية)</p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-blue-800 mb-2">المقر الرئيسي</h3>
+                            <p class="text-gray-600">شارع الملك فهد، حي العليا، الرياض</p>
+                            <div class="flex gap-4 mt-3">
+                                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm flex items-center">
+                                    <i class="fas fa-directions ml-1"></i>
+                                    اتجاهات
+                                </a>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm flex items-center">
+                                    <i class="fas fa-car ml-1"></i>
+                                    مواقف سيارات
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- وسائل النقل -->
+                    <div class="bg-gray-50 rounded-2xl p-6 mb-8">
+                        <h3 class="font-semibold text-blue-800 mb-4">وسائل الوصول</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-bus text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">الحافلات</p>
+                                    <p class="text-gray-600 text-sm">خطوط 101, 205, 309</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-subway text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">المترو</p>
+                                    <p class="text-gray-600 text-sm">محطة العليا (خط أزرق)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-taxi text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">سيارات الأجرة</p>
+                                    <p class="text-gray-600 text-sm">موقف مخصص أمام المستشفى</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- الأسئلة الشائعة -->
+                    <div class="bg-blue-50 rounded-2xl p-6">
+                        <h3 class="font-semibold text-blue-800 mb-4">أسئلة سريعة</h3>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-semibold text-gray-800 mb-1">كيف أصل إلى قسم الطوارئ؟</p>
+                                <p class="text-gray-600 text-sm">المدخل الشرقي للمستشفى مخصص لقسم الطوارئ على مدار 24 ساعة.</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-semibold text-gray-800 mb-1">هل هناك مواقف مجانية؟</p>
+                                <p class="text-gray-600 text-sm">نعم، مواقف مجانية لمدة 3 ساعات لمرضى العيادات الخارجية.</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-semibold text-gray-800 mb-1">هل توجد غرف انتظار مريحة؟</p>
+                                <p class="text-gray-600 text-sm">نعم، غرف انتظار مكيفة مع خدمة الواي فاي المجاني ومقاهي.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الطوارئ -->
+    <section class="py-16 bg-red-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-red-800 mb-4">طوارئ 24 ساعة</h2>
+                <p class="text-gray-700 text-lg max-w-2xl mx-auto">فريق طوارئ متخصص جاهز للتعامل مع الحالات الحرجة على مدار الساعة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ambulance text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-800 mb-2">إسعاف سريع</h3>
+                    <p class="text-gray-600">سيارات إسعاف مجهزة بأحدث الأجهزة الطبية</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-800 mb-2">أطباء متخصصون</h3>
+                    <p class="text-gray-600">فريق طبي مدرب على أعلى مستوى للطوارئ</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-procedures text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-800 mb-2">غرف عمليات</h3>
+                    <p class="text-gray-600">غرف عمليات مجهزة للطوارئ على مدار الساعة</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <div class="inline-flex flex-col sm:flex-row gap-4">
+                    <a href="tel:0123456789" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center justify-center transition duration-300">
+                        <i class="fas fa-phone ml-2"></i>
+                        طوارئ: 0123456789
+                    </a>
+                    <a href="emergency.html" class="border border-red-600 text-red-600 hover:bg-red-600 hover:text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center justify-center transition duration-300">
+                        <i class="fas fa-first-aid ml-2"></i>
+                        إرشادات الطوارئ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- وسائل التواصل الاجتماعي -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6">تابعنا على وسائل التواصل</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">ابق على اطلاع بآخر أخبار المستشفى ونصائح طبية عبر منصات التواصل الاجتماعي</p>
+            
+            <div class="flex justify-center space-x-6 space-x-reverse">
+                <a href="#" class="w-16 h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition duration-300">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-blue-800 hover:bg-blue-900 text-white rounded-full flex items-center justify-center transition duration-300">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-pink-600 hover:bg-pink-700 text-white rounded-full flex items-center justify-center transition duration-300">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center transition duration-300">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <i class="fab fa-whatsapp text-green-500 text-2xl mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">واتساب الأعمال</h3>
+                    <p class="text-gray-600 text-sm">استفسارات سريعة وخدمة العملاء</p>
+                    <a href="#" class="text-green-600 font-semibold text-sm mt-2 inline-block">+966501234567</a>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <i class="fab fa-telegram text-blue-400 text-2xl mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">قناة تيليجرام</h3>
+                    <p class="text-gray-600 text-sm">نصائح طبية وعروض خاصة</p>
+                    <a href="#" class="text-blue-400 font-semibold text-sm mt-2 inline-block">@AlAmalHospital</a>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <i class="fas fa-rss text-orange-500 text-2xl mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">النشرة البريدية</h3>
+                    <p class="text-gray-600 text-sm">أحدث الأخبار والعروض في بريدك</p>
+                    <a href="#" class="text-orange-500 font-semibold text-sm mt-2 inline-block">اشترك الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="contact.html" class="text-blue-200 hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل النموذج
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من الحقول المطلوبة
+                const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'department', 'subject', 'message'];
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    const element = document.getElementById(field);
+                    if (!element.value.trim()) {
+                        isValid = false;
+                        element.classList.add('border-red-500');
+                    } else {
+                        element.classList.remove('border-red-500');
+                    }
+                });
+                
+                if (!document.getElementById('consent').checked) {
+                    isValid = false;
+                    alert('يرجى الموافقة على سياسة الخصوصية وشروط الاستخدام');
+                }
+                
+                if (isValid) {
+                    // محاكاة إرسال النموذج
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري الإرسال...';
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        alert('شكراً لتواصلك معنا! سنرد على رسالتك في أقرب وقت ممكن.');
+                        contactForm.reset();
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                } else {
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                }
+            });
+            
+            // إضافة تأثيرات للحقول
+            const formInputs = document.querySelectorAll('.form-input');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-blue-200');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-blue-200');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العناية المركزة - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .icu-card {
+            transition: all 0.3s ease;
+        }
+        .icu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .patient-status {
+            border-right: 4px solid;
+        }
+        .status-critical {
+            border-right-color: #ef4444;
+        }
+        .status-serious {
+            border-right-color: #f59e0b;
+        }
+        .status-stable {
+            border-right-color: #10b981;
+        }
+        .status-improving {
+            border-right-color: #3b82f6;
+        }
+        .monitor-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+        }
+        .equipment-card {
+            transition: all 0.3s ease;
+        }
+        .equipment-card:hover {
+            transform: scale(1.05);
+        }
+        .vital-sign {
+            position: relative;
+        }
+        .vital-normal {
+            color: #10b981;
+        }
+        .vital-warning {
+            color: #f59e0b;
+        }
+        .vital-critical {
+            color: #ef4444;
+        }
+        .bed-occupied {
+            background-color: #fef3f2;
+            border-right: 4px solid #ef4444;
+        }
+        .bed-available {
+            background-color: #f0fdf4;
+            border-right: 4px solid #10b981;
+        }
+        .bed-maintenance {
+            background-color: #fffbeb;
+            border-right: 4px solid #f59e0b;
+        }
+        .staff-card {
+            transition: all 0.3s ease;
+        }
+        .staff-card:hover {
+            transform: translateY(-3px);
+        }
+        .visiting-hours {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:0123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="icu.html" class="text-blue-800 font-semibold">العناية المركزة</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">قسم العناية المركزة</h1>
+            <p class="text-xl max-w-2xl mx-auto">رعاية طبية مكثفة على مدار 24 ساعة للحالات الحرجة</p>
+        </div>
+    </section>
+
+    <!-- إحصائيات القسم -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">24</div>
+                    <div class="text-gray-600">سرير عناية مركزة</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2">1:1</div>
+                    <div class="text-gray-600">نسبة ممرض/مريض</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">45</div>
+                    <div class="text-gray-600">فريق طبي متخصص</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-4xl font-bold text-orange-600 mb-2">99.2%</div>
+                    <div class="text-gray-600">معدل النجاح</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نظرة عامة على القسم -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-6">رعاية مكثفة متكاملة</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        يوفر قسم العناية المركزة في مستشفى الأمل رعاية طبية متقدمة على مدار 24 ساعة للحالات الحرجة التي تتطلب مراقبة مستمرة وعلاجاً مكثفاً.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        يشمل القسم أحدث أجهزة المراقبة والإنعاش، ويعمل به فريق طبي متعدد التخصصات من أطباء العناية المركزة، الممرضين المتخصصين، وأخصائيي العلاج التنفسي.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-semibold">
+                            <i class="fas fa-heartbeat ml-2"></i>
+                            مراقبة مستمرة
+                        </div>
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold">
+                            <i class="fas fa-user-md ml-2"></i>
+                            فريق متخصص
+                        </div>
+                        <div class="bg-purple-100 text-purple-800 px-4 py-2 rounded-lg font-semibold">
+                            <i class="fas fa-microchip ml-2"></i>
+                            تقنيات متطورة
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-blue-100 rounded-2xl p-6">
+                        <img src="https://images.unsplash.com/photo-1584467735871-8e1a1885bdeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="قسم العناية المركزة" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مراقبة الحالات -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">مراقبة الحالات الحرجة</h2>
+                <p class="text-gray-600 text-lg">نظام مراقبة متقدم لمتابعة الحالات على مدار الساعة</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                <div class="monitor-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="text-3xl font-bold mb-2" id="criticalPatients">8</div>
+                    <div class="text-blue-200">حالات حرجة</div>
+                    <div class="text-red-300 text-sm mt-1">تحت المراقبة المكثفة</div>
+                </div>
+                <div class="monitor-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="text-3xl font-bold mb-2" id="ventilatedPatients">5</div>
+                    <div class="text-blue-200">مرضى على أجهزة التنفس</div>
+                    <div class="text-red-300 text-sm mt-1">دعم تنفسي كامل</div>
+                </div>
+                <div class="monitor-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="text-3xl font-bold mb-2" id="stablePatients">12</div>
+                    <div class="text-blue-200">حالات مستقرة</div>
+                    <div class="text-green-300 text-sm mt-1">تحت المراقبة</div>
+                </div>
+                <div class="monitor-card text-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="text-3xl font-bold mb-2" id="availableBeds">4</div>
+                    <div class="text-blue-200">أسرة متاحة</div>
+                    <div class="text-green-300 text-sm mt-1">جاهزة للاستقبال</div>
+                </div>
+            </div>
+
+            <!-- قائمة الحالات -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-bold text-blue-800">الحالات الحالية في العناية المركزة</h3>
+                </div>
+                <div class="divide-y divide-gray-200">
+                    <!-- حالة حرجة -->
+                    <div class="patient-status status-critical p-6 icu-card">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 text-lg">حالة صدمة إنتانية</h4>
+                                <p class="text-red-600 font-semibold mb-2">حرجة - غير مستقرة</p>
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <i class="fas fa-clock ml-2"></i>
+                                    <span>منذ 2 يوم</span>
+                                    <i class="fas fa-user-md mr-4 ml-6"></i>
+                                    <span>د. أحمد محمد + فريق متخصص</span>
+                                </div>
+                            </div>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">حرجة</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-critical">85/45</div>
+                                <div class="text-gray-600 text-sm">ضغط الدم</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-critical">130</div>
+                                <div class="text-gray-600 text-sm">نبض/دقيقة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-warning">38.9°</div>
+                                <div class="text-gray-600 text-sm">درجة الحرارة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-critical">88%</div>
+                                <div class="text-gray-600 text-sm">تشبع الأكسجين</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- حالة خطيرة -->
+                    <div class="patient-status status-serious p-6 icu-card">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 text-lg">فشل تنفسي حاد</h4>
+                                <p class="text-orange-600 font-semibold mb-2">خطيرة - على جهاز التنفس</p>
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <i class="fas fa-clock ml-2"></i>
+                                    <span>منذ 3 أيام</span>
+                                    <i class="fas fa-user-md mr-4 ml-6"></i>
+                                    <span>د. سارة الحربي</span>
+                                </div>
+                            </div>
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-semibold">خطيرة</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-warning">100/60</div>
+                                <div class="text-gray-600 text-sm">ضغط الدم</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">95</div>
+                                <div class="text-gray-600 text-sm">نبض/دقيقة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">37.2°</div>
+                                <div class="text-gray-600 text-sm">درجة الحرارة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-warning">92%</div>
+                                <div class="text-gray-600 text-sm">تشبع الأكسجين</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- حالة مستقرة -->
+                    <div class="patient-status status-stable p-6 icu-card">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 text-lg">ما بعد جراحة القلب</h4>
+                                <p class="text-green-600 font-semibold mb-2">مستقرة - تحت المراقبة</p>
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <i class="fas fa-clock ml-2"></i>
+                                    <span>منذ 5 أيام</span>
+                                    <i class="fas fa-user-md mr-4 ml-6"></i>
+                                    <span>د. خالد إبراهيم</span>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">مستقرة</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">120/80</div>
+                                <div class="text-gray-600 text-sm">ضغط الدم</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">78</div>
+                                <div class="text-gray-600 text-sm">نبض/دقيقة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">36.8°</div>
+                                <div class="text-gray-600 text-sm">درجة الحرارة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold vital-normal">98%</div>
+                                <div class="text-gray-600 text-sm">تشبع الأكسجين</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأجهزة والمعدات -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">أجهزة ومعدات متطورة</h2>
+                <p class="text-gray-600 text-lg">أحدث التقنيات الطبية لرعاية الحالات الحرجة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="equipment-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lungs text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">أجهزة التنفس الصناعي</h3>
+                    <p class="text-gray-600 text-sm">أجهزة تنفس صناعي متطورة لدعم الوظيفة التنفسية</p>
+                </div>
+
+                <div class="equipment-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heartbeat text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">مراقبة العلامات الحيوية</h3>
+                    <p class="text-gray-600 text-sm">أنظمة مراقبة متقدمة على مدار 24 ساعة</p>
+                </div>
+
+                <div class="equipment-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tint text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">مضخات الأدوية الذكية</h3>
+                    <p class="text-gray-600 text-sm">أنظمة دقيقة لإعطاء الأدوية والمواد الغذائية</p>
+                </div>
+
+                <div class="equipment-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-kidneys text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-blue-800 mb-3">أجهزة الغسيل الكلوي</h3>
+                    <p class="text-gray-600 text-sm">أجهزة غسيل كلوي متطورة للحالات الحرجة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفريق الطبي -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">فريق العناية المركزة</h2>
+                <p class="text-gray-600 text-lg">فريق طبي متعدد التخصصات لرعاية الحالات الحرجة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="staff-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="طبيب العناية المركزة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">د. أحمد محمد</h3>
+                    <p class="text-blue-600 text-sm mb-3">استشاري العناية المركزة</p>
+                    <p class="text-gray-600 text-sm">خبرة 15 عاماً في رعاية الحالات الحرجة</p>
+                </div>
+
+                <div class="staff-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="طبيبة العناية المركزة" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">د. سارة الحربي</h3>
+                    <p class="text-blue-600 text-sm mb-3">استشارية العناية المركزة</p>
+                    <p class="text-gray-600 text-sm">متخصصة في أمراض الجهاز التنفسي الحرجة</p>
+                </div>
+
+                <div class="staff-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="ممرض متخصص" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">أ. محمد العلي</h3>
+                    <p class="text-blue-600 text-sm mb-3">ممرض العناية المركزة المعتمد</p>
+                    <p class="text-gray-600 text-sm">خبرة في أجهزة التنفس والمراقبة المتقدمة</p>
+                </div>
+
+                <div class="staff-card bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="أخصائي علاج تنفسي" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-blue-800">أ. فاطمة السعد</h3>
+                    <p class="text-blue-600 text-sm mb-3">أخصائية العلاج التنفسي</p>
+                    <p class="text-gray-600 text-sm">متخصصة في إدارة أجهزة التنفس الصناعي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إرشادات الزيارة -->
+    <section class="py-16 visiting-hours text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">إرشادات الزيارة والاتصال</h2>
+                <p class="text-pink-100 text-lg">تعليمات مهمة لزيارة المرضى في العناية المركزة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">أوقات الزيارة</h3>
+                    <ul class="text-pink-100 space-y-2 text-sm">
+                        <li>• الصباح: 11:00 - 12:00</li>
+                        <li>• المساء: 7:00 - 8:00</li>
+                        <li>• زائرين فقط لكل مريض</li>
+                        <li>• مدة الزيارة 15 دقيقة</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">الاتصال بالمريض</h3>
+                    <ul class="text-pink-100 space-y-2 text-sm">
+                        <li>• مكالمات فيديو مسموحة</li>
+                        <li>• عبر أرقام القسم الداخلية</li>
+                        <li>• من 8:00 صباحاً حتى 10:00 مساءً</li>
+                        <li>• استفسارات عبر تطبيق المستشفى</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">إجراءات السلامة</h3>
+                    <ul class="text-pink-100 space-y-2 text-sm">
+                        <li>• تعقيم الأيدي إلزامي</li>
+                        <li>• الكمامات الطبية ضرورية</li>
+                        <li>• عدم إحضار الأطفال تحت 12 سنة</li>
+                        <li>• الالتزام بتعليمات الطاقم الطبي</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">أسئلة شائعة</h2>
+                    <p class="text-gray-600 text-lg">إجابات على الأسئلة الأكثر شيوعاً حول العناية المركزة</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <button class="icu-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                            ما هي مدة البقاء في العناية المركزة؟
+                            <i class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div class="icu-answer mt-4 text-gray-600 hidden">
+                            <p class="text-sm">تختلف مدة البقاء حسب حالة المريض واستجابته للعلاج. قد تتراوح من بضعة أيام إلى عدة أسابيع. يعتمد القرار على استقرار العلامات الحيوية وتحسن الحالة العامة.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <button class="icu-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                            هل يمكن للعائلة التواصل مع الطبيب المعالج؟
+                            <i class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div class="icu-answer mt-4 text-gray-600 hidden">
+                            <p class="text-sm">نعم، يتم تخصيص وقت يومي لتحديث العائلة عن حالة المريض. يمكن أيضاً التواصل مع الطبيب المعالج عبر الهاتف خلال أوقات محددة، أو من خلال مواعيد استشارة مسبقة.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <button class="icu-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                            ما هي إجراءات النقل من العناية المركزة؟
+                            <i class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div class="icu-answer mt-4 text-gray-600 hidden">
+                            <p class="text-sm">يتم نقل المريض عندما تصبح حالته مستقرة ولا يحتاج إلى مراقبة مكثفة. القرار يتخذ من قبل الطبيب المعالج بعد التأكد من استقرار العلامات الحيوية وتحسن الوظائف الحيوية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="icu.html" class="text-blue-200 hover:text-white">العناية المركزة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة تحديثات العناية المركزة
+        document.addEventListener('DOMContentLoaded', function() {
+            const icuQuestions = document.querySelectorAll('.icu-question');
+            
+            // تحديث إحصائيات العناية المركزة
+            function updateICUStats() {
+                const stats = {
+                    critical: Math.floor(Math.random() * 5) + 6,
+                    ventilated: Math.floor(Math.random() * 3) + 4,
+                    stable: Math.floor(Math.random() * 5) + 10,
+                    available: Math.floor(Math.random() * 3) + 2
+                };
+                
+                document.getElementById('criticalPatients').textContent = stats.critical;
+                document.getElementById('ventilatedPatients').textContent = stats.ventilated;
+                document.getElementById('stablePatients').textContent = stats.stable;
+                document.getElementById('availableBeds').textContent = stats.available;
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية
+            updateICUStats();
+            setInterval(updateICUStats, 30000);
+            
+            // الأسئلة الشائعة
+            icuQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // إغلاق جميع الإجابات الأخرى
+                    document.querySelectorAll('.icu-answer').forEach(ans => {
+                        if (ans !== answer) {
+                            ans.classList.add('hidden');
+                            ans.previousElementSibling.querySelector('i').classList.remove('fa-chevron-up');
+                            ans.previousElementSibling.querySelector('i').classList.add('fa-chevron-down');
+                        }
+                    });
+                    
+                    // تبديل الإجابة الحالية
+                    answer.classList.toggle('hidden');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+            });
+            
+            // محاكاة تحديث العلامات الحيوية
+            function simulateVital Signs() {
+                const vitalElements = document.querySelectorAll('.vital-sign');
+                
+                vitalElements.forEach(vital => {
+                    const value = parseInt(vital.textContent);
+                    let newValue = value;
+                    
+                    // تغيير القيمة بشكل عشوائي
+                    if (vital.classList.contains('vital-normal')) {
+                        newValue += Math.floor(Math.random() * 3) - 1; // ±1
+                    } else if (vital.classList.contains('vital-warning')) {
+                        newValue += Math.floor(Math.random() * 5) - 2; // ±2
+                    } else if (vital.classList.contains('vital-critical')) {
+                        newValue += Math.floor(Math.random() * 10) - 5; // ±5
+                    }
+                    
+                    vital.textContent = newValue;
+                });
+            }       
+            // تحديث العلامات الحيوية كل 20 ثانية
+            setInterval(simulateVital Signs, 20000);
+        });
+    </script>  
+</body>
+</html>     

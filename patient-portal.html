@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المريض - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .patient-card {
+            transition: all 0.3s ease;
+        }
+        .patient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .tab-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .medical-record {
+            border-right: 4px solid #3b82f6;
+        }
+        .appointment-upcoming {
+            border-right: 4px solid #10b981;
+        }
+        .appointment-completed {
+            border-right: 4px solid #6b7280;
+        }
+        .prescription-item {
+            transition: all 0.3s ease;
+        }
+        .prescription-item:hover {
+            background-color: #f8fafc;
+        }
+        .login-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .dashboard-stats {
+            transition: all 0.3s ease;
+        }
+        .dashboard-stats:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                    <a href="patient-portal.html" class="text-blue-800 font-semibold">بوابة المريض</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- صفحة تسجيل الدخول -->
+    <section id="loginPage" class="min-h-screen flex items-center justify-center py-12 login-form">
+        <div class="container mx-auto px-4">
+            <div class="max-w-md mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-injured text-white text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-blue-800 mb-2">بوابة المريض</h2>
+                        <p class="text-gray-600">سجل الدخول لحسابك لمتابعة رحلتك الصحية</p>
+                    </div>
+
+                    <form id="loginForm" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">رقم الهوية/الرقم الصحي</label>
+                            <input type="text" id="patientId" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أدخل رقم الهوية">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">كلمة المرور</label>
+                            <input type="password" id="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أدخل كلمة المرور">
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 ml-2">
+                                <span class="text-gray-600">تذكرني</span>
+                            </label>
+                            <a href="#" class="text-blue-600 hover:text-blue-800 text-sm">نسيت كلمة المرور؟</a>
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg font-semibold text-lg transition duration-300">
+                            <i class="fas fa-sign-in-alt ml-2"></i>
+                            تسجيل الدخول
+                        </button>
+
+                        <div class="text-center">
+                            <p class="text-gray-600">ليس لديك حساب؟ 
+                                <a href="#" id="showRegister" class="text-blue-600 hover:text-blue-800 font-semibold">سجل الآن</a>
+                            </p>
+                        </div>
+                    </form>
+
+                    <!-- نموذج التسجيل -->
+                    <form id="registerForm" class="space-y-6 hidden">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-blue-800 mb-2">إنشاء حساب جديد</h3>
+                            <p class="text-gray-600">املأ البيانات لإنشاء حساب في بوابة المريض</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-semibold">الاسم الأول</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="الاسم الأول">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-semibold">اسم العائلة</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="اسم العائلة">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">رقم الهوية</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="رقم الهوية">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">تاريخ الميلاد</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">رقم الجوال</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="05XXXXXXXX">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">البريد الإلكتروني</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="example@email.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">كلمة المرور</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="كلمة المرور">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">تأكيد كلمة المرور</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="أعد إدخال كلمة المرور">
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 ml-2">
+                            <span class="text-gray-600 text-sm">أوافق على <a href="#" class="text-blue-600">شروط الاستخدام</a> و <a href="#" class="text-blue-600">سياسة الخصوصية</a></span>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button type="button" id="backToLogin" class="flex-1 border border-gray-300 text-gray-600 hover:bg-gray-50 py-3 rounded-lg font-semibold transition duration-300">
+                                رجوع
+                            </button>
+                            <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-300">
+                                إنشاء الحساب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لوحة تحكم المريض -->
+    <section id="dashboardPage" class="min-h-screen py-8 hidden">
+        <div class="container mx-auto px-4">
+            <!-- شريط المعلومات -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center mb-4 md:mb-0">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="المريض" class="w-16 h-16 rounded-full object-cover ml-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-blue-800">أحمد محمد</h2>
+                            <p class="text-gray-600">رقم المريض: #PT2024001</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                            <i class="fas fa-sign-out-alt ml-2"></i>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإحصائيات السريعة -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="dashboard-stats bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-calendar-check text-blue-600"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-800 mb-1">3</div>
+                    <div class="text-gray-600">مواعيد قادمة</div>
+                </div>
+                <div class="dashboard-stats bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-file-medical text-green-600"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-800 mb-1">12</div>
+                    <div class="text-gray-600">تقرير طبي</div>
+                </div>
+                <div class="dashboard-stats bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-prescription text-purple-600"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-800 mb-1">5</div>
+                    <div class="text-gray-600">وصفات طبية</div>
+                </div>
+                <div class="dashboard-stats bg-white rounded-2xl shadow-lg p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-vial text-orange-600"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-800 mb-1">8</div>
+                    <div class="text-gray-600">تحليل مخبري</div>
+                </div>
+            </div>
+
+            <!-- تبويبات التنقل -->
+            <div class="bg-white rounded-2xl shadow-lg mb-8">
+                <div class="flex overflow-x-auto">
+                    <button class="tab-btn flex-1 px-6 py-4 font-semibold border-b-2 border-blue-600 text-blue-600 tab-active" data-tab="overview">
+                        <i class="fas fa-home ml-2"></i>
+                        النظرة العامة
+                    </button>
+                    <button class="tab-btn flex-1 px-6 py-4 font-semibold text-gray-600 hover:text-blue-600" data-tab="appointments">
+                        <i class="fas fa-calendar-alt ml-2"></i>
+                        المواعيد
+                    </button>
+                    <button class="tab-btn flex-1 px-6 py-4 font-semibold text-gray-600 hover:text-blue-600" data-tab="medicalRecords">
+                        <i class="fas fa-file-medical ml-2"></i>
+                        السجلات الطبية
+                    </button>
+                    <button class="tab-btn flex-1 px-6 py-4 font-semibold text-gray-600 hover:text-blue-600" data-tab="prescriptions">
+                        <i class="fas fa-prescription-bottle ml-2"></i>
+                        الوصفات الطبية
+                    </button>
+                    <button class="tab-btn flex-1 px-6 py-4 font-semibold text-gray-600 hover:text-blue-600" data-tab="profile">
+                        <i class="fas fa-user-cog ml-2"></i>
+                        الملف الشخصي
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div id="tabContent">
+                <!-- النظرة العامة -->
+                <div id="overviewTab" class="tab-content">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- المواعيد القادمة -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-2xl shadow-lg p-6">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h3 class="text-xl font-bold text-blue-800">المواعيد القادمة</h3>
+                                    <a href="appointment.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                        حجز موعد جديد
+                                    </a>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="appointment-upcoming bg-green-50 rounded-lg p-4 patient-card">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">د. أحمد محمد - أمراض القلب</h4>
+                                                <p class="text-gray-600 text-sm mt-1">السبت 15 ديسمبر 2024 - 10:00 صباحاً</p>
+                                            </div>
+                                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">قادم</span>
+                                        </div>
+                                        <div class="flex gap-2 mt-3">
+                                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                                تأكيد الحضور
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                                إلغاء الموعد
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الإشعارات المهمة -->
+                        <div>
+                            <div class="bg-white rounded-2xl shadow-lg p-6">
+                                <h3 class="text-xl font-bold text-blue-800 mb-6">الإشعارات المهمة</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-blue-50 rounded-lg p-4">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-bell text-blue-600 mt-1 ml-3"></i>
+                                            <div>
+                                                <p class="font-semibold text-blue-800">تذكير بموعد</p>
+                                                <p class="text-gray-600 text-sm mt-1">موعدك مع د. أحمد محمد بعد 3 أيام</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-yellow-50 rounded-lg p-4">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-exclamation-triangle text-yellow-600 mt-1 ml-3"></i>
+                                            <div>
+                                                <p class="font-semibold text-yellow-800">تحذير دوائي</p>
+                                                <p class="text-gray-600 text-sm mt-1">موعد جرعة الدواء بعد ساعتين</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المواعيد -->
+                <div id="appointmentsTab" class="tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-blue-800">سجل المواعيد</h3>
+                            <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                                <i class="fas fa-plus ml-2"></i>
+                                حجز موعد جديد
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- موعد قادم -->
+                            <div class="appointment-upcoming bg-white border border-green-200 rounded-lg p-6 patient-card">
+                                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                    <div class="mb-4 md:mb-0">
+                                        <h4 class="font-semibold text-gray-800 text-lg">د. أحمد محمد</h4>
+                                        <p class="text-blue-600 mb-2">أمراض القلب</p>
+                                        <div class="flex items-center text-gray-600 text-sm">
+                                            <i class="fas fa-calendar ml-2"></i>
+                                            <span>السبت 15 ديسمبر 2024</span>
+                                            <i class="fas fa-clock ml-4 mr-2"></i>
+                                            <span>10:00 صباحاً</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold mb-2 sm:mb-0">قادم</span>
+                                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                            تأكيد الحضور
+                                        </button>
+                                        <button class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                            إلغاء الموعد
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- السجلات الطبية -->
+                <div id="medicalRecordsTab" class="tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">السجلات الطبية</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- سجل طبي -->
+                            <div class="medical-record bg-white border border-gray-200 rounded-lg p-6 patient-card">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 text-lg">تقرير متابعة أمراض القلب</h4>
+                                        <p class="text-blue-600">د. أحمد محمد - استشاري أمراض القلب</p>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-semibold">10 ديسمبر 2024</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">التشخيص:</p>
+                                        <p class="font-semibold">ارتفاع ضغط الدم - مستقر</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">الوزن:</p>
+                                        <p class="font-semibold">85 كجم</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">ضغط الدم:</p>
+                                        <p class="font-semibold">125/80 mmHg</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">النبض:</p>
+                                        <p class="font-semibold">72 نبضة/دقيقة</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <p class="text-gray-600 text-sm mb-2">الملاحظات:</p>
+                                    <p class="text-gray-800">الحالة مستقرة، الاستمرار على نفس العلاج مع المتابعة الدورية كل 3 أشهر.</p>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تحميل التقرير
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                        <i class="fas fa-print ml-2"></i>
+                                        طباعة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الوصفات الطبية -->
+                <div id="prescriptionsTab" class="tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">الوصفات الطبية</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- وصفة طبية -->
+                            <div class="prescription-item bg-white border border-gray-200 rounded-lg p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 text-lg">وصفة لعلاج ارتفاع ضغط الدم</h4>
+                                        <p class="text-blue-600">د. أحمد محمد - 10 ديسمبر 2024</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">نشطة</span>
+                                </div>
+                                
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                        <div>
+                                            <p class="font-semibold">لوسارتان 50 مجم</p>
+                                            <p class="text-gray-600 text-sm">قرص واحد يومياً قبل النوم</p>
+                                        </div>
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">30 يوم</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2 mt-4">
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تحميل الوصفة
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-600 hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                                        تجديد الوصفة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الملف الشخصي -->
+                <div id="profileTab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-2xl shadow-lg p-6">
+                                <h3 class="text-xl font-bold text-blue-800 mb-6">المعلومات الشخصية</h3>
+                                
+                                <form class="space-y-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">الاسم الأول</label>
+                                            <input type="text" value="أحمد" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">اسم العائلة</label>
+                                            <input type="text" value="محمد" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2 font-semibold">رقم الهوية</label>
+                                        <input type="text" value="1234567890" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" readonly>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">تاريخ الميلاد</label>
+                                            <input type="date" value="1985-05-15" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">الجنس</label>
+                                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                <option selected>ذكر</option>
+                                                <option>أنثى</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">رقم الجوال</label>
+                                            <input type="tel" value="0512345678" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 mb-2 font-semibold">البريد الإلكتروني</label>
+                                            <input type="email" value="ahmed@example.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2 font-semibold">العنوان</label>
+                                        <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">الرياض، حي العليا</textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                                        <i class="fas fa-save ml-2"></i>
+                                        حفظ التغييرات
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="bg-white rounded-2xl shadow-lg p-6">
+                                <h3 class="text-xl font-bold text-blue-800 mb-6">إعدادات الحساب</h3>
+                                
+                                <div class="space-y-4">
+                                    <button class="w-full text-right flex justify-between items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition duration-200">
+                                        <span class="text-gray-700">تغيير كلمة المرور</span>
+                                        <i class="fas fa-chevron-left text-gray-400"></i>
+                                    </button>
+                                    
+                                    <button class="w-full text-right flex justify-between items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition duration-200">
+                                        <span class="text-gray-700">الإشعارات</span>
+                                        <i class="fas fa-chevron-left text-gray-400"></i>
+                                    </button>
+                                    
+                                    <button class="w-full text-right flex justify-between items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition duration-200">
+                                        <span class="text-gray-700">الخصوصية</span>
+                                        <i class="fas fa-chevron-left text-gray-400"></i>
+                                    </button>
+                                    
+                                    <button class="w-full text-right flex justify-between items-center p-4 border border-red-200 rounded-lg hover:bg-red-50 transition duration-200">
+                                        <span class="text-red-600">حذف الحساب</span>
+                                        <i class="fas fa-chevron-left text-red-400"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="patient-portal.html" class="text-blue-200 hover:text-white">بوابة المريض</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة تسجيل الدخول والتسجيل
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const showRegister = document.getElementById('showRegister');
+            const backToLogin = document.getElementById('backToLogin');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            // الانتقال إلى نموذج التسجيل
+            showRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            });
+
+            // العودة إلى تسجيل الدخول
+            backToLogin.addEventListener('click', function() {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            });
+
+            // تسجيل الدخول
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // محاكاة تسجيل الدخول الناجح
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboardPage').classList.remove('hidden');
+            });
+
+            // تسجيل الخروج
+            logoutBtn.addEventListener('click', function() {
+                document.getElementById('dashboardPage').classList.add('hidden');
+                document.getElementById('loginPage').classList.remove('hidden');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            });
+
+            // إدارة التبويبات
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    tabBtns.forEach(b => {
+                        b.classList.remove('tab-active', 'border-blue-600', 'text-blue-600');
+                        b.classList.add('text-gray-600');
+                    });
+
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('tab-active', 'border-blue-600', 'text-blue-600');
+                    this.classList.remove('text-gray-600');
+
+                    // إخفاء جميع المحتويات
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+
+                    // إظهار المحتوى المحدد
+                    const tabId = this.dataset.tab + 'Tab';
+                    document.getElementById(tabId).classList.remove('hidden');
+                });
+            });
+
+            // محاكاة بيانات المريض
+            const patientData = {
+                name: "أحمد محمد",
+                patientId: "#PT2024001",
+                upcomingAppointments: 3,
+                medicalRecords: 12,
+                prescriptions: 5,
+                labTests: 8
+            };
+
+            // تحديث بيانات لوحة التحكم
+            function updateDashboard() {
+                document.querySelector('h2.text-2xl').textContent = patientData.name;
+                document.querySelector('p.text-gray-600').textContent = `رقم المريض: ${patientData.patientId}`;
+                
+                // تحديث الإحصائيات
+                const stats = document.querySelectorAll('.dashboard-stats .text-2xl');
+                stats[0].textContent = patientData.upcomingAppointments;
+                stats[1].textContent = patientData.medicalRecords;
+                stats[2].textContent = patientData.prescriptions;
+                stats[3].textContent = patientData.labTests;
+            }
+
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>

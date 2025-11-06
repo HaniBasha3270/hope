@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا - مستشفى الأمل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service-card:hover {
+            transform: translateY(-8px);
+            transition: transform 0.3s ease;
+        }
+        .tab-active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .stats-counter {
+            animation: countUp 2s ease-out;
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- زر الطوارئ الثابت -->
+    <a href="tel:123456789" class="fixed bottom-6 left-6 z-50 bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-plus text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-800">مستشفى الأمل</span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">الرئيسية</a>
+                    <a href="services.html" class="text-blue-800 font-semibold">خدماتنا</a>
+                    <a href="doctors.html" class="text-gray-600 hover:text-blue-600">أطباؤنا</a>
+                    <a href="about.html" class="text-gray-600 hover:text-blue-600">من نحن</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-blue-600">اتصل بنا</a>
+                </div>
+
+                <!-- زر الحجز -->
+                <a href="appointment.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300">
+                    احجز موعد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <section class="bg-gradient-to-l from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">خدماتنا الطبية المتكاملة</h1>
+            <p class="text-xl max-w-3xl mx-auto">نقدم مجموعة شاملة من الخدمات الطبية المتخصصة بأعلى معايير الجودة والكفاءة باستخدام أحدث التقنيات الطبية</p>
+        </div>
+    </section>
+
+    <!-- إحصائيات -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stats-counter">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="doctorsCount">0</div>
+                    <div class="text-gray-600">طبيب متخصص</div>
+                </div>
+                <div class="stats-counter">
+                    <div class="text-4xl font-bold text-green-600 mb-2" id="servicesCount">0</div>
+                    <div class="text-gray-600">خدمة طبية</div>
+                </div>
+                <div class="stats-counter">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="patientsCount">0</div>
+                    <div class="text-gray-600">مريض راضٍ</div>
+                </div>
+                <div class="stats-counter">
+                    <div class="text-4xl font-bold text-orange-600 mb-2" id="yearsCount">0</div>
+                    <div class="text-gray-600">عام من الخبرة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات رئيسية -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">خدماتنا الرئيسية</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">اكتشف مجموعة خدماتنا الطبية المتكاملة التي تقدم أفضل رعاية صحية شاملة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- خدمة 1 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-blue-500 to-blue-700 relative">
+                        <i class="fas fa-heartbeat text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">أمراض القلب والقسطرة</h3>
+                        <p class="text-gray-600 mb-4">تشخيص وعلاج شامل لأمراض القلب باستخدام أحدث تقنيات القسطرة والجراحات الدقيقة.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                قسطرة القلب التشخيصية والعلاجية
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                عمليات القلب المفتوح
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                تركيب الدعامات والمنظمات
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خدمة 2 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-green-500 to-green-700 relative">
+                        <i class="fas fa-baby text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">طب الأطفال وحديثي الولادة</h3>
+                        <p class="text-gray-600 mb-4">رعاية متكاملة للأطفال من الولادة حتى المراهقة بأفضل أطباء الأطفال المتخصصين.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                رعاية حديثي الولادة
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                تطعيمات الأطفال
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                متابعة النمو والتطور
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-purple-700 relative">
+                        <i class="fas fa-brain text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">الجراحات المتخصصة</h3>
+                        <p class="text-gray-600 mb-4">عمليات جراحية دقيقة باستخدام أحدث التقنيات المتطورة وأجهزة التنظير والروبوت.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                جراحات المناظير
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                جراحة الأعصاب
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                جراحة العظام والمفاصل
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-red-500 to-red-700 relative">
+                        <i class="fas fa-x-ray text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">الأشعة والتصوير الطبي</h3>
+                        <p class="text-gray-600 mb-4">أحدث أجهزة التصوير الطبي والدقيق لتشخيص الأمراض بدقة عالية.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                الرنين المغناطيسي
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                الأشعة المقطعية
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                الموجات فوق الصوتية
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خدمة 5 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-orange-500 to-orange-700 relative">
+                        <i class="fas fa-teeth text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">طب الأسنان</h3>
+                        <p class="text-gray-600 mb-4">علاج وتجميل الأسنان بأحدث التقنيات وبتخدير مريح وخالٍ من الألم.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                زراعة الأسنان
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                تقويم الأسنان
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                تبييض الأسنان بالليزر
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خدمة 6 -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="h-48 bg-gradient-to-r from-teal-500 to-teal-700 relative">
+                        <i class="fas fa-eye text-white text-5xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">طب العيون</h3>
+                        <p class="text-gray-600 mb-4">تشخيص وعلاج أمراض العيون وإجراء عمليات تصحيح النظر والليزك.</p>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                عمليات الليزك
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                علاج أمراض الشبكية
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 ml-2"></i>
+                                زراعة العدسات
+                            </li>
+                        </ul>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-300 inline-block">
+                            معرفة المزيد
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات الطوارئ -->
+    <section class="py-16 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">خدمات الطوارئ</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">طاقم طبي متخصص على مدار 24 ساعة لرعاية الحالات الحرجة والطوارئ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ambulance text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">إسعاف على مدار الساعة</h3>
+                    <p class="text-gray-600 text-sm">سيارات إسعاف مجهزة بأحدث الأجهزة</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">أطباء طوارئ متخصصون</h3>
+                    <p class="text-gray-600 text-sm">طاقم طبي مدرب على أعلى مستوى</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-procedures text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">غرف عمليات مجهزة</h3>
+                    <p class="text-gray-600 text-sm">عمليات الطوارئ الفورية</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">استشارات هاتفية</h3>
+                    <p class="text-gray-600 text-sm">استشارات طبية فورية عبر الهاتف</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <div class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center transition duration-300">
+                    <i class="fas fa-phone ml-2"></i>
+                    طوارئ 24 ساعة: 0123456789
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">أسئلة شائعة</h2>
+                <p class="text-gray-600 text-lg">إجابات على أكثر الأسئلة شيوعاً حول خدماتنا</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <button class="faq-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                        كيف يمكنني حجز موعد في المستشفى؟
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        يمكنك حجز موعد من خلال الموقع الإلكتروني باستخدام نموذج الحجز، أو عبر الهاتف على الرقم 0123456789، أو عن طريق زيارة قسم الاستقبال في المستشفى.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <button class="faq-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                        ما هي ساعات عمل العيادات؟
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        العيادات تعمل من السبت إلى الخميس من 8 صباحاً حتى 10 مساءً، ويوم الجمعة من 4 مساءً حتى 10 مساءً. قسم الطوارئ يعمل على مدار 24 ساعة.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <button class="faq-question w-full text-right flex justify-between items-center font-semibold text-lg text-blue-800">
+                        هل تتعامل المستشفى مع شركات التأمين؟
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        نعم، نتعامل مع معظم شركات التأمين المحلية والدولية. يمكنك الاستفسار من قسم التأمين في المستشفى عن شركات التأمين المتعاقد معنا.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-16 bg-gradient-to-l from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">هل تحتاج إلى استشارة طبية؟</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا الطبي جاهز لتقديم أفضل رعاية صحية لك ولعائلتك</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="appointment.html" class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300">
+                    احجز موعد الآن
+                </a>
+                <a href="contact.html" class="border border-white text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300">
+                    اتصل بنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مستشفى الأمل</h3>
+                    <p class="text-blue-200">نقدم رعاية صحية شاملة بمعايير عالمية لتكون خياركم الأول للرعاية الطبية.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">الرئيسية</a></li>
+                        <li><a href="services.html" class="text-blue-200 hover:text-white">خدماتنا</a></li>
+                        <li><a href="doctors.html" class="text-blue-200 hover:text-white">الأطباء</a></li>
+                        <li><a href="contact.html" class="text-blue-200 hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">اتصل بنا</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-phone ml-2"></i> 0123456789</p>
+                        <p><i class="fas fa-envelope ml-2"></i> info@al-amal.com</p>
+                        <p><i class="fas fa-map-marker-alt ml-2"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">مواعيد العمل</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p>السبت - الخميس: 8 ص - 10 م</p>
+                        <p>الجمعة: 4 م - 10 م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-8 pt-8 text-center text-blue-200">
+                <p>© 2024 مستشفى الأمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // عدادات الإحصائيات
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // تفعيل الأسئلة الشائعة
+        document.addEventListener('DOMContentLoaded', function() {
+            // عدادات الإحصائيات
+            animateCounter(document.getElementById('doctorsCount'), 45, 2000);
+            animateCounter(document.getElementById('servicesCount'), 28, 2000);
+            animateCounter(document.getElementById('patientsCount'), 12500, 2000);
+            animateCounter(document.getElementById('yearsCount'), 15, 2000);
+
+            // الأسئلة الشائعة
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // إغلاق جميع الإجابات الأخرى
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        if (ans !== answer) {
+                            ans.classList.add('hidden');
+                            ans.previousElementSibling.querySelector('i').classList.remove('fa-chevron-up');
+                            ans.previousElementSibling.querySelector('i').classList.add('fa-chevron-down');
+                        }
+                    });
+
+                    // تبديل الإجابة الحالية
+                    answer.classList.toggle('hidden');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
